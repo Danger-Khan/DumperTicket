@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Engineer settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+  <div style="flex-grow: 1; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; padding: 20px clamp(16px, 5vw, 40px); gap: 12px">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Settings</h1>
+      <span style="font-size: 13px; color: {{c.muted}}">For you and this phone · site rules are in Admin</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{c.muted}}">MY DETAILS</span>
+      <div style="display: flex; flex-direction: column; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Site engineer</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}">Site A · STE</span></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{c.muted}}">APPEARANCE</span>
+      <div style="display: flex; flex-direction: column; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px">
+        <a href="ThemePicker.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid {{c.border}}; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Theme</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}">Night blue<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Language</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}">English<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{c.muted}}">SECURITY</span>
+      <div style="display: flex; flex-direction: column; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px">
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid {{c.border}}; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Change PIN</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid {{c.border}};"><span style="font-size: 15px">Fingerprint unlock</span><button role="switch" aria-checked="true" aria-label="Fingerprint unlock" style="position: relative; width: 48px; height: 28px; border: 0; border-radius: 999px; background: {{c.accent}}; padding: 0"><span style="position: absolute; top: 3px; left: 22px; width: 22px; height: 22px; border-radius: 999px; background: #FFFFFF"></span></button></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; min-height: 52px; box-sizing: border-box; padding: 8px 16px;"><span style="font-size: 15px">Ask PIN for Admin changes</span><button role="switch" aria-checked="true" aria-label="Ask PIN for Admin changes" style="position: relative; width: 48px; height: 28px; border: 0; border-radius: 999px; background: {{c.accent}}; padding: 0"><span style="position: absolute; top: 3px; left: 22px; width: 22px; height: 22px; border-radius: 999px; background: #FFFFFF"></span></button></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{c.muted}}">HELP AND PRIVACY</span>
+      <div style="display: flex; flex-direction: column; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px">
+        <a href="#" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid {{c.border}}; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">User guide</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
+        <a href="EngPermissions.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid {{c.border}}; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Permissions</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}">2 of 4<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
+        <a href="LegalPrivacy.dc.html" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; border-bottom: 1px solid {{c.border}}; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">Privacy and licences</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></a>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; box-sizing: border-box; padding: 8px 16px; color: {{c.text}}; text-decoration: none"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px">App version</span></span><span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: {{c.muted}}">1.0.0</span></div></div>
+    </div>
+  </div>
+  <nav style="position: sticky; bottom: 0; height: 72px; flex-shrink: 0; display: flex; justify-content: center; border-top: 1px solid {{c.border}}; background: {{c.nav}}">
+    <a href="EngHome.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="EngOperators.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 3 3 6"/></svg>Operators</a>
+    <a href="EngReports.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Reports</a>
+    <a href="EngAdmin.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Admin</a>
+    <a href="EngSettings.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: {{c.accentText}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Night blue","Daylight","Midnight purple","Safety orange"],"default":"Night blue"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  themes() {
+    return {
+      'Night blue': { bg: '#0B1220', surface: '#131C2E', surface2: '#1B2740', border: '#26344F', nav: '#0F1828', text: '#E8EEF8', muted: '#9AA8BF', accentText: '#60A5FA', primary: '#2563EB', accent: '#3B82F6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1418', dangerText: '#F3D3D3', avatar: '#1E3A6E', disabled: '#5B6A84', scan: '#60A5FA' },
+      'Daylight': { bg: '#F3F5F9', surface: '#FFFFFF', surface2: '#E6EBF3', border: '#CBD4E1', nav: '#FFFFFF', text: '#0B1220', muted: '#46546B', accentText: '#1D4ED8', primary: '#1D4ED8', accent: '#2563EB', success: '#15803D', danger: '#B91C1C', dangerBg: '#FEF2F2', dangerText: '#7F1D1D', avatar: '#DBE6FB', disabled: '#A3AEC0', scan: '#60A5FA' },
+      'Midnight purple': { bg: '#0E0B1A', surface: '#17132A', surface2: '#221C3B', border: '#332A55', nav: '#120E22', text: '#EEEAF8', muted: '#A69CC4', accentText: '#A78BFA', primary: '#6D28D9', accent: '#8B5CF6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1420', dangerText: '#F3D3DD', avatar: '#3B2A6E', disabled: '#5E5680', scan: '#A78BFA' },
+      'Safety orange': { bg: '#121416', surface: '#1B1E22', surface2: '#262A30', border: '#343A42', nav: '#16191C', text: '#F1F3F5', muted: '#A8B0BA', accentText: '#FB923C', primary: '#C2410C', accent: '#F97316', success: '#4ADE80', danger: '#FB7185', dangerBg: '#2B1519', dangerText: '#F6D2D6', avatar: '#4A2A12', disabled: '#5D646E', scan: '#FB923C' }
+    };
+  }
+  renderVals() {
+    const t = this.themes();
+    return { c: t[this.props.theme ?? 'Night blue'] || t['Night blue'] };
+  }
+}
+</script>
+</body>
+</html>

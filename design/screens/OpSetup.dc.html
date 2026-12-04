@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Operator first setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 24px max(16px, calc((100% - 480px) / 2)); gap: 16px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 600; color: {{c.accentText}}">First setup · Step 1 of 2</span>
+    <h1 style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em">Your details</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.45; color: {{c.muted}}">Ask your site engineer for your operator ID.</p>
+  </div>
+
+  <div role="group" aria-label="Language" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 12px; padding: 4px">
+    <button style="height: 40px; border: 0; border-radius: 9px; background: {{c.primary}}; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600">English</button>
+    <button lang="ur" style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: {{c.muted}}; font-family: inherit; font-size: 16px; font-weight: 500">اردو</button>
+  </div>
+
+  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: {{c.muted}}">Full name</span><input value="Gul Khan" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.surface}}; color: {{c.text}}; padding: 0 14px; font-family: inherit; font-size: 16px"></label>
+  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: {{c.muted}}">Operator ID</span><input value="OP-014" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.surface}}; color: {{c.text}}; padding: 0 14px; font-family: inherit; font-size: 16px"></label>
+  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: {{c.muted}}">Dumper plate</span><input value="LES-4521" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.surface}}; color: {{c.text}}; padding: 0 14px; font-family: inherit; font-size: 16px"><span style="font-size: 12px; color: {{c.muted}}">Fixed to you once the engineer registers you</span></label>
+  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: {{c.muted}}">PIN to open the app</span><input type="password" value="2580" inputmode="numeric" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.surface}}; color: {{c.text}}; padding: 0 14px; font-family: inherit; font-size: 16px; letter-spacing: 0.3em"><span style="font-size: 12px; color: {{c.muted}}">4 digits. Fingerprint also works if your phone has it.</span></label>
+
+  <div style="display: flex; align-items: flex-start; gap: 10px; background: {{c.surface2}}; border-radius: 12px; padding: 12px 14px">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <span style="font-size: 13px; line-height: 1.45">The camera, and GPS if your site turns it on, are used only while the app is open. Nothing leaves this phone.</span>
+  </div>
+
+  <a href="OpRegister.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {{c.primary}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Next: registration QR</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Night blue","Daylight","Midnight purple","Safety orange"],"default":"Night blue"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  themes() {
+    return {
+      'Night blue': { bg: '#0B1220', surface: '#131C2E', surface2: '#1B2740', border: '#26344F', nav: '#0F1828', text: '#E8EEF8', muted: '#9AA8BF', accentText: '#60A5FA', primary: '#2563EB', accent: '#3B82F6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1418', dangerText: '#F3D3D3', avatar: '#1E3A6E', disabled: '#5B6A84', scan: '#60A5FA' },
+      'Daylight': { bg: '#F3F5F9', surface: '#FFFFFF', surface2: '#E6EBF3', border: '#CBD4E1', nav: '#FFFFFF', text: '#0B1220', muted: '#46546B', accentText: '#1D4ED8', primary: '#1D4ED8', accent: '#2563EB', success: '#15803D', danger: '#B91C1C', dangerBg: '#FEF2F2', dangerText: '#7F1D1D', avatar: '#DBE6FB', disabled: '#A3AEC0', scan: '#60A5FA' },
+      'Midnight purple': { bg: '#0E0B1A', surface: '#17132A', surface2: '#221C3B', border: '#332A55', nav: '#120E22', text: '#EEEAF8', muted: '#A69CC4', accentText: '#A78BFA', primary: '#6D28D9', accent: '#8B5CF6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1420', dangerText: '#F3D3DD', avatar: '#3B2A6E', disabled: '#5E5680', scan: '#A78BFA' },
+      'Safety orange': { bg: '#121416', surface: '#1B1E22', surface2: '#262A30', border: '#343A42', nav: '#16191C', text: '#F1F3F5', muted: '#A8B0BA', accentText: '#FB923C', primary: '#C2410C', accent: '#F97316', success: '#4ADE80', danger: '#FB7185', dangerBg: '#2B1519', dangerText: '#F6D2D6', avatar: '#4A2A12', disabled: '#5D646E', scan: '#FB923C' }
+    };
+  }
+  renderVals() {
+    const t = this.themes();
+    return { c: t[this.props.theme ?? 'Night blue'] || t['Night blue'] };
+  }
+}
+</script>
+</body>
+</html>

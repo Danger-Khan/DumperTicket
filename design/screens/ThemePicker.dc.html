@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Theme</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px max(16px, calc((100% - 480px) / 2)) 24px; gap: 16px">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="Main.dc.html" aria-label="Back" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: {{c.surface}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">Theme</h1>
+  </div>
+  <p style="margin: 0; font-size: 15px; line-height: 1.45; color: {{c.muted}}">Pick the colours for this app. The choice is saved on this phone only.</p>
+
+  <div role="radiogroup" aria-label="App theme" style="display: flex; flex-direction: column; gap: 10px">
+    <sc-for list="{{options}}" as="opt" hint-placeholder-count="4">
+      <button role="radio" aria-checked="{{opt.checked}}" onClick="{{opt.pick}}" style="display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 14px; border: 2px solid {{opt.ring}}; background: {{c.surface}}; color: {{c.text}}; font-family: inherit; text-align: left; cursor: pointer">
+        <span style="display: flex; flex-shrink: 0; border-radius: 8px; overflow: hidden; border: 1px solid {{c.border}}">
+          <span style="width: 18px; height: 36px; background: {{opt.s1}}"></span>
+          <span style="width: 18px; height: 36px; background: {{opt.s2}}"></span>
+          <span style="width: 18px; height: 36px; background: {{opt.s3}}"></span>
+          <span style="width: 18px; height: 36px; background: {{opt.s4}}"></span>
+        </span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 16px; font-weight: 600">{{opt.name}}</span>
+          <span style="font-size: 13px; color: {{c.muted}}">{{opt.note}}</span>
+        </span>
+        <span style="width: 22px; height: 22px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 2px solid {{opt.radio}}; display: flex; align-items: center; justify-content: center">
+          <sc-if value="{{opt.selected}}" hint-placeholder-val="{{ false }}"><span style="width: 10px; height: 10px; border-radius: 999px; background: {{c.accent}}"></span></sc-if>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px; padding: 14px 16px">
+    <span style="font-size: 13px; color: {{c.muted}}">Preview</span>
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-07</span><span style="font-size: 12px; color: {{c.muted}}">Gul Khan · LES-4521</span></div>
+      <span style="font-size: 12px; font-weight: 500; color: {{c.success}}">Recorded</span>
+    </div>
+    <span style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 12px; background: {{c.primary}}; color: #FFFFFF; font-size: 15px; font-weight: 600">Generate trip QR</span>
+  </div>
+
+  <a href="Main.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {{c.primary}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Use this theme</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Night blue","Daylight","Midnight purple","Safety orange"],"default":"Night blue"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { picked: null };
+  }
+  themes() {
+    return {
+      'Night blue': { bg: '#0B1220', surface: '#131C2E', surface2: '#1B2740', border: '#26344F', nav: '#0F1828', text: '#E8EEF8', muted: '#9AA8BF', accentText: '#60A5FA', primary: '#2563EB', accent: '#3B82F6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1418', dangerText: '#F3D3D3', avatar: '#1E3A6E', disabled: '#5B6A84', scan: '#60A5FA' },
+      'Daylight': { bg: '#F3F5F9', surface: '#FFFFFF', surface2: '#E6EBF3', border: '#CBD4E1', nav: '#FFFFFF', text: '#0B1220', muted: '#46546B', accentText: '#1D4ED8', primary: '#1D4ED8', accent: '#2563EB', success: '#15803D', danger: '#B91C1C', dangerBg: '#FEF2F2', dangerText: '#7F1D1D', avatar: '#DBE6FB', disabled: '#A3AEC0', scan: '#60A5FA' },
+      'Midnight purple': { bg: '#0E0B1A', surface: '#17132A', surface2: '#221C3B', border: '#332A55', nav: '#120E22', text: '#EEEAF8', muted: '#A69CC4', accentText: '#A78BFA', primary: '#6D28D9', accent: '#8B5CF6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1420', dangerText: '#F3D3DD', avatar: '#3B2A6E', disabled: '#5E5680', scan: '#A78BFA' },
+      'Safety orange': { bg: '#121416', surface: '#1B1E22', surface2: '#262A30', border: '#343A42', nav: '#16191C', text: '#F1F3F5', muted: '#A8B0BA', accentText: '#FB923C', primary: '#C2410C', accent: '#F97316', success: '#4ADE80', danger: '#FB7185', dangerBg: '#2B1519', dangerText: '#F6D2D6', avatar: '#4A2A12', disabled: '#5D646E', scan: '#FB923C' }
+    };
+  }
+  renderVals() {
+    const t = this.themes();
+    const notes = { 'Night blue': 'Default dark blue', 'Daylight': 'Easiest to read in bright sun', 'Midnight purple': 'Dark with purple', 'Safety orange': 'High-visibility orange' };
+    const cur = this.state.picked || this.props.theme || 'Night blue';
+    const c = t[cur] || t['Night blue'];
+    const options = Object.keys(t).map((n) => ({
+      name: n,
+      note: notes[n],
+      s1: t[n].bg, s2: t[n].surface, s3: t[n].primary, s4: t[n].accentText,
+      selected: n === cur,
+      checked: n === cur ? 'true' : 'false',
+      ring: n === cur ? c.accent : c.border,
+      radio: n === cur ? c.accent : c.muted,
+      pick: () => this.setState({ picked: n })
+    }));
+    return { c, options };
+  }
+}
+</script>
+</body>
+</html>

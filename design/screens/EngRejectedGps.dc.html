@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rejected: not at the same site</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 28px max(16px, calc((100% - 480px) / 2)) 24px; gap: 16px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; gap: 14px">
+    <div style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 999px; border: 2px solid {{c.danger}}; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{c.danger}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+    <div style="display: flex; flex-direction: column; gap: 2px">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 700">Rejected</h1>
+      <span style="font-size: 14px; color: {{c.muted}}">No ticket saved</span>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px; background: {{c.dangerBg}}; border: 1.5px solid {{c.danger}}; border-radius: 16px; padding: 16px 18px">
+    <span style="font-size: 18px; font-weight: 600">Not at the same site</span>
+    <span style="font-size: 14px; line-height: 1.5; color: {{c.dangerText}}">The QR was made 2.4 km from the site exit. Both phones must be inside the site area and within 100 m.</span>
+    <span style="font-size: 13px; color: {{c.dangerText}}">From the QR: Noor Wali · LEA-5521</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.success}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span style="font-size: 14px">Signature valid</span></div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.success}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span style="font-size: 14px">Operator registered</span></div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.success}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span style="font-size: 14px">Under 5 min old</span></div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.success}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span style="font-size: 14px">Not used before</span></div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.success}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span style="font-size: 14px">Phone clock OK</span></div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.danger}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span style="font-size: 14px; font-weight: 600">Operator GPS at the site</span></div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 11px 16px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.danger}}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span style="font-size: 14px; font-weight: 600">Phones within 100 m</span></div>
+  </div>
+
+  <span style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: {{c.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>Attempt logged at 13:05:40</span>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 14px; text-align: center; color: {{c.text}}">Ask the operator to come to the site exit</span>
+    <a href="EngScan.dc.html" style="display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {{c.primary}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Scan new QR</a>
+    <a href="EngHome.dc.html" style="display: flex; align-items: center; justify-content: center; height: 44px; font-size: 15px; font-weight: 500; color: {{c.accentText}}; text-decoration: none">Back to home</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Night blue","Daylight","Midnight purple","Safety orange"],"default":"Night blue"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  themes() {
+    return {
+      'Night blue': { bg: '#0B1220', surface: '#131C2E', surface2: '#1B2740', border: '#26344F', nav: '#0F1828', text: '#E8EEF8', muted: '#9AA8BF', accentText: '#60A5FA', primary: '#2563EB', accent: '#3B82F6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1418', dangerText: '#F3D3D3', avatar: '#1E3A6E', disabled: '#5B6A84', scan: '#60A5FA' },
+      'Daylight': { bg: '#F3F5F9', surface: '#FFFFFF', surface2: '#E6EBF3', border: '#CBD4E1', nav: '#FFFFFF', text: '#0B1220', muted: '#46546B', accentText: '#1D4ED8', primary: '#1D4ED8', accent: '#2563EB', success: '#15803D', danger: '#B91C1C', dangerBg: '#FEF2F2', dangerText: '#7F1D1D', avatar: '#DBE6FB', disabled: '#A3AEC0', scan: '#60A5FA' },
+      'Midnight purple': { bg: '#0E0B1A', surface: '#17132A', surface2: '#221C3B', border: '#332A55', nav: '#120E22', text: '#EEEAF8', muted: '#A69CC4', accentText: '#A78BFA', primary: '#6D28D9', accent: '#8B5CF6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1420', dangerText: '#F3D3DD', avatar: '#3B2A6E', disabled: '#5E5680', scan: '#A78BFA' },
+      'Safety orange': { bg: '#121416', surface: '#1B1E22', surface2: '#262A30', border: '#343A42', nav: '#16191C', text: '#F1F3F5', muted: '#A8B0BA', accentText: '#FB923C', primary: '#C2410C', accent: '#F97316', success: '#4ADE80', danger: '#FB7185', dangerBg: '#2B1519', dangerText: '#F6D2D6', avatar: '#4A2A12', disabled: '#5D646E', scan: '#FB923C' }
+    };
+  }
+  renderVals() {
+    const t = this.themes();
+    return { c: t[this.props.theme ?? 'Night blue'] || t['Night blue'] };
+  }
+}
+</script>
+</body>
+</html>

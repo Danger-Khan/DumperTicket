@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today's tickets</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px max(16px, calc((100% - 720px) / 2)) 24px; gap: 14px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="EngHome.dc.html" aria-label="Back" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: {{c.surface}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div style="display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 700">Today's tickets</h1>
+      <span style="font-size: 13px; color: {{c.muted}}">Wed 2 Dec 2026 · Site A</span>
+    </div>
+  </div>
+
+  <label style="display: flex; align-items: center; gap: 10px; height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.surface}}; padding: 0 14px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    <input aria-label="Search" placeholder="Search plate or ticket no." style="flex-grow: 1; min-width: 0; border: 0; background: transparent; color: {{c.text}}; font-family: inherit; font-size: 15px">
+  </label>
+
+  <div role="group" aria-label="Filter" style="display: flex; gap: 8px; flex-wrap: wrap">
+    <button style="height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: {{c.primary}}; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600">All 8</button>
+    <button style="height: 36px; padding: 0 14px; border: 1px solid {{c.border}}; border-radius: 999px; background: transparent; color: {{c.text}}; font-family: inherit; font-size: 14px">Saved 7</button>
+    <button style="height: 36px; padding: 0 14px; border: 1px solid {{c.border}}; border-radius: 999px; background: transparent; color: {{c.text}}; font-family: inherit; font-size: 14px">Rejected 1</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-07</span><span style="font-size: 12px; color: {{c.muted}}">Gul Khan · LES-4521</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">12:31</span><span style="font-size: 12px; color: {{c.muted}}">exit</span></div></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-06</span><span style="font-size: 12px; color: {{c.muted}}">Rahim Shah · LEB-7710</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">12:02</span><span style="font-size: 12px; color: {{c.muted}}">exit</span></div></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-05</span><span style="font-size: 12px; color: {{c.muted}}">Imran Ali · LES-3098</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">11:37</span><span style="font-size: 12px; color: {{c.muted}}">exit</span></div></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600; color: {{c.danger}}">Rejected</span><span style="font-size: 12px; color: {{c.muted}}">Imran Ali · LES-3098</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">11:36</span><span style="font-size: 12px; color: {{c.muted}}">QR too old</span></div></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-04</span><span style="font-size: 12px; color: {{c.muted}}">Gul Khan · LES-4521</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">10:53</span><span style="font-size: 12px; color: {{c.muted}}">exit</span></div></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-03</span><span style="font-size: 12px; color: {{c.muted}}">Noor Wali · LEA-5521</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">10:15</span><span style="font-size: 12px; color: {{c.muted}}">exit</span></div></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px; border-bottom: 1px solid {{c.border}}"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-02</span><span style="font-size: 12px; color: {{c.muted}}">Rahim Shah · LEB-7710</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">09:22</span><span style="font-size: 12px; color: {{c.muted}}">exit</span></div></div>
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 11px 16px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">STE-01</span><span style="font-size: 12px; color: {{c.muted}}">Gul Khan · LES-4521</span></div><div style="display: flex; flex-direction: column; gap: 2px; align-items: flex-end"><span style="font-size: 15px; font-weight: 600">08:41</span><span style="font-size: 12px; color: {{c.muted}}">exit</span></div></div>
+  </div>
+
+  <button style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border: 1.5px solid {{c.accent}}; border-radius: 14px; background: transparent; color: {{c.text}}; font-family: inherit; font-size: 16px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download daily PDF</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Night blue","Daylight","Midnight purple","Safety orange"],"default":"Night blue"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  themes() {
+    return {
+      'Night blue': { bg: '#0B1220', surface: '#131C2E', surface2: '#1B2740', border: '#26344F', nav: '#0F1828', text: '#E8EEF8', muted: '#9AA8BF', accentText: '#60A5FA', primary: '#2563EB', accent: '#3B82F6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1418', dangerText: '#F3D3D3', avatar: '#1E3A6E', disabled: '#5B6A84', scan: '#60A5FA' },
+      'Daylight': { bg: '#F3F5F9', surface: '#FFFFFF', surface2: '#E6EBF3', border: '#CBD4E1', nav: '#FFFFFF', text: '#0B1220', muted: '#46546B', accentText: '#1D4ED8', primary: '#1D4ED8', accent: '#2563EB', success: '#15803D', danger: '#B91C1C', dangerBg: '#FEF2F2', dangerText: '#7F1D1D', avatar: '#DBE6FB', disabled: '#A3AEC0', scan: '#60A5FA' },
+      'Midnight purple': { bg: '#0E0B1A', surface: '#17132A', surface2: '#221C3B', border: '#332A55', nav: '#120E22', text: '#EEEAF8', muted: '#A69CC4', accentText: '#A78BFA', primary: '#6D28D9', accent: '#8B5CF6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1420', dangerText: '#F3D3DD', avatar: '#3B2A6E', disabled: '#5E5680', scan: '#A78BFA' },
+      'Safety orange': { bg: '#121416', surface: '#1B1E22', surface2: '#262A30', border: '#343A42', nav: '#16191C', text: '#F1F3F5', muted: '#A8B0BA', accentText: '#FB923C', primary: '#C2410C', accent: '#F97316', success: '#4ADE80', danger: '#FB7185', dangerBg: '#2B1519', dangerText: '#F6D2D6', avatar: '#4A2A12', disabled: '#5D646E', scan: '#FB923C' }
+    };
+  }
+  renderVals() {
+    const t = this.themes();
+    return { c: t[this.props.theme ?? 'Night blue'] || t['Night blue'] };
+  }
+}
+</script>
+</body>
+</html>

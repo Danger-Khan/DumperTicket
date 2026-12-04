@@ -1,0 +1,17 @@
+# Flutter/Dart (for when the app code is added)
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+android/key.properties
+android/app/*.jks
+*.keystore
+
+# Generated / local (added with the Flutter project)
+android/local.properties
+android/.gradle/
+*.g.dart.temp
+apk/
+test_media/shots/

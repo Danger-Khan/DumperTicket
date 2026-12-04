@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><style>html,body{margin:0;-webkit-font-smoothing:antialiased} *{font-family:Inter,system-ui,sans-serif}</style>
+<meta charset="utf-8">
+<title>Scan exit QR</title>
+
+</head>
+<body>
+
+
+
+
+<style>
+body{margin:0}
+</style>
+
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: #05080F; color: #E8EEF8; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(16px, 5vw, 40px)">
+    <a href="EngHome.dc.html" aria-label="Back" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: #131C2E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8EEF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-size: 18px; font-weight: 600">Scan exit QR</h1>
+    <button aria-label="Torch" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #131C2E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8EEF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 6H9zM9 9v10a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V9M12 13v2"/></svg></button>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px">
+    <div style="position: relative; width: min(260px, 66vw, 42vh); aspect-ratio: 1">
+      <div style="position: absolute; left: 0; top: 0; width: 44px; height: 44px; border-left: 4px solid #60A5FA; border-top: 4px solid #60A5FA; border-radius: 14px 0 0 0"></div>
+      <div style="position: absolute; right: 0; top: 0; width: 44px; height: 44px; border-right: 4px solid #60A5FA; border-top: 4px solid #60A5FA; border-radius: 0 14px 0 0"></div>
+      <div style="position: absolute; left: 0; bottom: 0; width: 44px; height: 44px; border-left: 4px solid #60A5FA; border-bottom: 4px solid #60A5FA; border-radius: 0 0 0 14px"></div>
+      <div style="position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border-right: 4px solid #60A5FA; border-bottom: 4px solid #60A5FA; border-radius: 0 0 14px 0"></div>
+      <div style="position: absolute; left: 20px; right: 20px; top: 50%; height: 2px; background: #60A5FA; opacity: 0.8"></div>
+    </div>
+    <span style="font-size: 16px; font-weight: 500">Point at the operator's trip QR</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px; color: #E8EEF8; background: #131C2E; border-top: 1px solid #26344F; border-radius: 20px 20px 0 0; padding: 20px max(20px, calc((100% - 520px) / 2)) 28px">
+    <span style="font-size: 15px; font-weight: 600">5 checks run on this phone, no internet</span>
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #9AA8BF">GPS same-site check is off · change it in Admin</span>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <span style="font-size: 13px; background: #1B2740; border-radius: 8px; padding: 6px 10px">Signature valid</span>
+      <span style="font-size: 13px; background: #1B2740; border-radius: 8px; padding: 6px 10px">Operator registered</span>
+      <span style="font-size: 13px; background: #1B2740; border-radius: 8px; padding: 6px 10px">Under 5 min old</span>
+      <span style="font-size: 13px; background: #1B2740; border-radius: 8px; padding: 6px 10px">Not used before</span>
+      <span style="font-size: 13px; background: #1B2740; border-radius: 8px; padding: 6px 10px">Phone clock OK</span>
+    </div>
+    <span style="font-size: 13px; line-height: 1.45; color: #9AA8BF">A registration QR opens Add operator instead.</span>
+  </div>
+</div>
+
+
+</body>
+</html>

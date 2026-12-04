@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site area setup</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 16px max(16px, calc((100% - 480px) / 2)) 24px; gap: 14px; font-variant-numeric: tabular-nums">
+  <div style="display: flex; align-items: center; gap: 8px">
+    <a href="EngAdmin.dc.html" aria-label="Back" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: {{c.surface}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">Site area</h1>
+  </div>
+  <p style="margin: 0; font-size: 14px; line-height: 1.45; color: {{c.muted}}">Stand at the site exit and tap Use my location. Tickets are only made inside this area.</p>
+
+  <div style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px">
+    <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: {{c.muted}}">Site name</span><input value="Site A" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.surface}}; color: {{c.text}}; padding: 0 14px; font-family: inherit; font-size: 16px"></label>
+    <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; color: {{c.muted}}">Ticket code</span><input value="STE" style="height: 48px; box-sizing: border-box; border-radius: 12px; border: 1px solid {{c.border}}; background: {{c.surface}}; color: {{c.text}}; padding: 0 14px; font-family: inherit; font-size: 16px"></label>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px; padding: 14px 16px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 14px; color: {{c.muted}}">Exit point</span><span style="font-size: 13px; color: {{c.success}}">±6 m</span></div>
+    <span style="font-size: 18px; font-weight: 600">34.04131, 71.46288</span>
+    <button style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 1.5px solid {{c.accent}}; border-radius: 12px; background: transparent; color: {{c.text}}; font-family: inherit; font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>Use my location</button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 14px; color: {{c.muted}}">Area around the exit</span>
+    <div role="group" aria-label="Site area radius" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 12px; padding: 4px">
+      <button style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: {{c.muted}}; font-family: inherit; font-size: 14px; font-weight: 500">100 m</button>
+      <button style="height: 40px; border: 0; border-radius: 9px; background: {{c.primary}}; color: #FFFFFF; font-family: inherit; font-size: 14px; font-weight: 600">150 m</button>
+      <button style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: {{c.muted}}; font-family: inherit; font-size: 14px; font-weight: 500">200 m</button>
+      <button style="height: 40px; border: 0; border-radius: 9px; background: transparent; color: {{c.muted}}; font-family: inherit; font-size: 14px; font-weight: 500">300 m</button>
+    </div>
+  </div>
+
+  <div style="position: relative; height: 150px; border-radius: 14px; background: {{c.surface}}; border: 1px solid {{c.border}}; overflow: hidden">
+    <div style="position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; box-sizing: border-box; border-radius: 999px; border: 2px dashed {{c.accent}}; background: {{c.surface2}}"></div>
+    <div style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 999px; background: {{c.accentText}}"></div>
+    <div style="position: absolute; left: 50%; top: 50%; width: 60px; height: 2px; margin-top: -1px; background: {{c.accentText}}"></div>
+    <span style="position: absolute; left: calc(50% + 12px); top: calc(50% + 6px); font-size: 12px; font-weight: 600">150 m</span>
+    <span style="position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: {{c.muted}}">Exit point and site area · no map needed</span>
+  </div>
+
+  <a href="EngAdmin.dc.html" style="margin-top: auto; display: flex; align-items: center; justify-content: center; height: 56px; border-radius: 14px; background: {{c.primary}}; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">Save site area</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Night blue","Daylight","Midnight purple","Safety orange"],"default":"Night blue"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  themes() {
+    return {
+      'Night blue': { bg: '#0B1220', surface: '#131C2E', surface2: '#1B2740', border: '#26344F', nav: '#0F1828', text: '#E8EEF8', muted: '#9AA8BF', accentText: '#60A5FA', primary: '#2563EB', accent: '#3B82F6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1418', dangerText: '#F3D3D3', avatar: '#1E3A6E', disabled: '#5B6A84', scan: '#60A5FA' },
+      'Daylight': { bg: '#F3F5F9', surface: '#FFFFFF', surface2: '#E6EBF3', border: '#CBD4E1', nav: '#FFFFFF', text: '#0B1220', muted: '#46546B', accentText: '#1D4ED8', primary: '#1D4ED8', accent: '#2563EB', success: '#15803D', danger: '#B91C1C', dangerBg: '#FEF2F2', dangerText: '#7F1D1D', avatar: '#DBE6FB', disabled: '#A3AEC0', scan: '#60A5FA' },
+      'Midnight purple': { bg: '#0E0B1A', surface: '#17132A', surface2: '#221C3B', border: '#332A55', nav: '#120E22', text: '#EEEAF8', muted: '#A69CC4', accentText: '#A78BFA', primary: '#6D28D9', accent: '#8B5CF6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1420', dangerText: '#F3D3DD', avatar: '#3B2A6E', disabled: '#5E5680', scan: '#A78BFA' },
+      'Safety orange': { bg: '#121416', surface: '#1B1E22', surface2: '#262A30', border: '#343A42', nav: '#16191C', text: '#F1F3F5', muted: '#A8B0BA', accentText: '#FB923C', primary: '#C2410C', accent: '#F97316', success: '#4ADE80', danger: '#FB7185', dangerBg: '#2B1519', dangerText: '#F6D2D6', avatar: '#4A2A12', disabled: '#5D646E', scan: '#FB923C' }
+    };
+  }
+  renderVals() {
+    const t = this.themes();
+    return { c: t[this.props.theme ?? 'Night blue'] || t['Night blue'] };
+  }
+}
+</script>
+</body>
+</html>

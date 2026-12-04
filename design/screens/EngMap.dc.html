@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Offline site map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 100vh; box-sizing: border-box; background: {{c.bg}}; color: {{c.text}}; font-family: Inter, system-ui, sans-serif; display: flex; flex-direction: column; font-variant-numeric: tabular-nums">
+  <div style="flex-grow: 1; width: 100%; max-width: 560px; margin: 0 auto; box-sizing: border-box; display: flex; flex-direction: column; padding: 16px clamp(16px, 5vw, 40px) 24px; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 8px"><a href="EngFeatures.dc.html" aria-label="Back" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: {{c.surface}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.text}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin: 0; font-size: 20px; font-weight: 700">Site map</h1><span style="margin-left: auto; font-size: 12px; font-weight: 600; color: {{c.muted}}; background: {{c.surface2}}; border-radius: 999px; padding: 4px 10px">Off</span></div>
+    <div style="display: flex; align-items: center; gap: 8px; background: {{c.surface2}}; border-radius: 10px; padding: 8px 12px; font-size: 12.5px; color: {{c.muted}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg>Feature is Off · preview with a sample map</div>
+    <div style="border: 1px solid {{c.border}}; border-radius: 14px; overflow: hidden"><svg viewBox="0 0 350 290" role="img" aria-label="Sample offline map of the site area" style="display: block; width: 100%; height: auto; border-radius: 12px">
+<rect width="350" height="290" fill="#101A2C"/>
+<path d="M-10 210 C 60 190, 110 230, 170 205 S 290 160, 360 180" fill="none" stroke="#1E3A5F" stroke-width="14"/>
+<path d="M0 70 L350 120" stroke="#33466A" stroke-width="9"/>
+<path d="M0 70 L350 120" stroke="#46608F" stroke-width="2" stroke-dasharray="10 8"/>
+<path d="M150 0 L185 290" stroke="#2A3A57" stroke-width="6"/>
+<path d="M40 0 L95 150 L60 290" stroke="#24324C" stroke-width="4"/>
+<path d="M260 0 L240 140 L300 290" stroke="#24324C" stroke-width="4"/>
+<path d="M95 150 L240 140" stroke="#24324C" stroke-width="3"/>
+<rect x="200" y="160" width="46" height="30" rx="3" fill="#1A2740"/><rect x="60" y="100" width="30" height="40" rx="3" fill="#1A2740"/><rect x="270" y="40" width="40" height="26" rx="3" fill="#1A2740"/>
+<circle cx="170" cy="120" r="62" fill="{{c.accent}}" fill-opacity="0.12" stroke="{{c.accent}}" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="156" cy="108" r="5" fill="{{c.success}}"/><circle cx="183" cy="131" r="5" fill="{{c.success}}"/><circle cx="162" cy="140" r="5" fill="{{c.success}}"/><circle cx="189" cy="104" r="5" fill="{{c.success}}"/>
+<circle cx="292" cy="236" r="6" fill="{{c.danger}}"/>
+<path d="M170 98 c-9 0-15 6.5-15 14.5 0 10.5 15 23.5 15 23.5s15-13 15-23.5c0-8-6-14.5-15-14.5z" fill="{{c.accentText}}"/><circle cx="170" cy="112" r="5" fill="#0B1220"/>
+<text x="10" y="282" font-size="10" fill="{{c.muted}}" font-family="Inter, sans-serif">© OpenStreetMap contributors · sample map</text>
+</svg></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px 16px"><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.muted}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: {{c.accentText}}"></span>Site exit</span><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.muted}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: {{c.accent}}"></span>Site area 150 m</span><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.muted}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: {{c.success}}"></span>QR made in site</span><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{c.muted}}"><span style="width: 10px; height: 10px; border-radius: 999px; background: {{c.danger}}"></span>QR made off site</span></div>
+    <div style="display: flex; flex-direction: column; gap: 10px; background: {{c.surface}}; border: 1px solid {{c.border}}; border-radius: 14px; padding: 14px 16px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: {{c.muted}}">MAP PACK</span><div style="display: flex; align-items: center; gap: 12px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div style="display: flex; flex-direction: column; gap: 2px; flex: 1"><span style="font-size: 15px; font-weight: 600">Khyber Pakhtunkhwa · OpenStreetMap</span><span style="font-size: 12px; color: {{c.muted}}">Vector MBTiles file, built once on a PC</span></div></div><button style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border: 1.5px solid {{c.accent}}; border-radius: 12px; background: transparent; color: {{c.text}}; font-family: inherit; font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></svg>Load map pack from file</button><span style="font-size: 12px; line-height: 1.45; color: {{c.muted}}">Copy the file by USB or download it once on Wi-Fi. The map then works with no internet.</span></div>
+  </div>
+  <nav style="position: sticky; bottom: 0; height: 72px; flex-shrink: 0; display: flex; justify-content: center; border-top: 1px solid {{c.border}}; background: {{c.nav}}">
+    <a href="EngHome.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="EngOperators.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 3 3 6"/></svg>Operators</a>
+    <a href="EngReports.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Reports</a>
+    <a href="EngAdmin.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; color: {{c.accentText}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.accentText}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>Admin</a>
+    <a href="EngSettings.dc.html" style="flex: 1 1 0; max-width: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; color: {{c.muted}}; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="{{c.muted}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>Settings</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["Night blue","Daylight","Midnight purple","Safety orange"],"default":"Night blue"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  themes() {
+    return {
+      'Night blue': { bg: '#0B1220', surface: '#131C2E', surface2: '#1B2740', border: '#26344F', nav: '#0F1828', text: '#E8EEF8', muted: '#9AA8BF', accentText: '#60A5FA', primary: '#2563EB', accent: '#3B82F6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1418', dangerText: '#F3D3D3', avatar: '#1E3A6E', disabled: '#5B6A84', scan: '#60A5FA' },
+      'Daylight': { bg: '#F3F5F9', surface: '#FFFFFF', surface2: '#E6EBF3', border: '#CBD4E1', nav: '#FFFFFF', text: '#0B1220', muted: '#46546B', accentText: '#1D4ED8', primary: '#1D4ED8', accent: '#2563EB', success: '#15803D', danger: '#B91C1C', dangerBg: '#FEF2F2', dangerText: '#7F1D1D', avatar: '#DBE6FB', disabled: '#A3AEC0', scan: '#60A5FA' },
+      'Midnight purple': { bg: '#0E0B1A', surface: '#17132A', surface2: '#221C3B', border: '#332A55', nav: '#120E22', text: '#EEEAF8', muted: '#A69CC4', accentText: '#A78BFA', primary: '#6D28D9', accent: '#8B5CF6', success: '#4ADE80', danger: '#F87171', dangerBg: '#2A1420', dangerText: '#F3D3DD', avatar: '#3B2A6E', disabled: '#5E5680', scan: '#A78BFA' },
+      'Safety orange': { bg: '#121416', surface: '#1B1E22', surface2: '#262A30', border: '#343A42', nav: '#16191C', text: '#F1F3F5', muted: '#A8B0BA', accentText: '#FB923C', primary: '#C2410C', accent: '#F97316', success: '#4ADE80', danger: '#FB7185', dangerBg: '#2B1519', dangerText: '#F6D2D6', avatar: '#4A2A12', disabled: '#5D646E', scan: '#FB923C' }
+    };
+  }
+  renderVals() {
+    const t = this.themes();
+    return { c: t[this.props.theme ?? 'Night blue'] || t['Night blue'] };
+  }
+}
+</script>
+</body>
+</html>

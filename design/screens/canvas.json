@@ -1,0 +1,494 @@
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Artboard-0lgo.dc.html": {
+   "h": 653,
+   "handmade": true,
+   "title": "Artboard 1",
+   "w": 551,
+   "x": 144,
+   "y": 304
+  },
+  "OpRegister.dc.html": {
+   "x": 800,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Register",
+   "expand": "fill"
+  },
+  "Main.dc.html": {
+   "x": 1270,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Home (simple: big Trip QR, today's trips)",
+   "expand": "fill"
+  },
+  "OpTripQR.dc.html": {
+   "x": 1740,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Trip QR",
+   "expand": "fill"
+  },
+  "OpConfirmed.dc.html": {
+   "x": 2210,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Trip recorded",
+   "expand": "fill"
+  },
+  "OpRecords.dc.html": {
+   "x": 2680,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · My trips + PDF of all trips",
+   "expand": "fill"
+  },
+  "EngHome.dc.html": {
+   "x": 800,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Home",
+   "expand": "fill"
+  },
+  "EngScan.dc.html": {
+   "x": 1270,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Scan exit QR",
+   "expand": "fill"
+  },
+  "EngSaved.dc.html": {
+   "x": 1740,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Ticket saved",
+   "expand": "fill"
+  },
+  "EngRejected.dc.html": {
+   "x": 2210,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Rejected",
+   "expand": "fill"
+  },
+  "EngOperators.dc.html": {
+   "x": 2680,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Operators",
+   "expand": "fill"
+  },
+  "EngReports.dc.html": {
+   "x": 3150,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Reports",
+   "expand": "fill"
+  },
+  "SizePhone360Home.dc.html": {
+   "x": 800,
+   "y": 3792,
+   "w": 360,
+   "h": 760,
+   "title": "360 px phone · Operator home"
+  },
+  "SizePhone360TripQR.dc.html": {
+   "x": 1240,
+   "y": 3792,
+   "w": 360,
+   "h": 760,
+   "title": "360 px phone · Trip QR"
+  },
+  "SizeTablet820EngHome.dc.html": {
+   "x": 1680,
+   "y": 3792,
+   "w": 820,
+   "h": 1180,
+   "title": "Tablet 820 px · Engineer home"
+  },
+  "ThemePicker.dc.html": {
+   "x": 800,
+   "y": 5392,
+   "w": 390,
+   "h": 844,
+   "title": "Both apps · Theme picker",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ThemeNightBlue.dc.html": {
+   "x": 1270,
+   "y": 5392,
+   "w": 390,
+   "h": 844,
+   "title": "Night blue · Operator home"
+  },
+  "ThemeDaylight.dc.html": {
+   "x": 1740,
+   "y": 5392,
+   "w": 390,
+   "h": 844,
+   "title": "Daylight · Operator home"
+  },
+  "ThemeMidnightPurple.dc.html": {
+   "x": 2210,
+   "y": 5392,
+   "w": 390,
+   "h": 844,
+   "title": "Midnight purple · Operator home"
+  },
+  "ThemeSafetyOrange.dc.html": {
+   "x": 2680,
+   "y": 5392,
+   "w": 390,
+   "h": 844,
+   "title": "Safety orange · Operator home"
+  },
+  "OpSetup.dc.html": {
+   "x": 3150,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · First setup",
+   "expand": "fill"
+  },
+  "OpUnlock.dc.html": {
+   "x": 3620,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · PIN unlock",
+   "expand": "fill"
+  },
+  "OpNoGps.dc.html": {
+   "x": 4090,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Finding location (Enforce mode only)",
+   "expand": "fill"
+  },
+  "EngSiteSetup.dc.html": {
+   "x": 3620,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Site area (when GPS is on)",
+   "expand": "fill"
+  },
+  "EngOperatorAdded.dc.html": {
+   "x": 4090,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Operator added + site QR",
+   "expand": "fill"
+  },
+  "EngOperatorDetail.dc.html": {
+   "x": 4560,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Operator details",
+   "expand": "fill"
+  },
+  "EngTickets.dc.html": {
+   "x": 5030,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Today's tickets",
+   "expand": "fill"
+  },
+  "EngRestore.dc.html": {
+   "x": 5500,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Restore backup",
+   "expand": "fill"
+  },
+  "EngRejectedGps.dc.html": {
+   "x": 5970,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Rejected: not at the site (Enforce mode only)",
+   "expand": "fill"
+  },
+  "PdfDaily.dc.html": {
+   "x": 800,
+   "y": 6656,
+   "w": 794,
+   "h": 1123,
+   "title": "PDF · Daily report (A4)"
+  },
+  "PdfMonthly.dc.html": {
+   "x": 1674,
+   "y": 6656,
+   "w": 794,
+   "h": 1123,
+   "title": "PDF · Monthly report (A4)"
+  },
+  "PdfYearly.dc.html": {
+   "x": 2548,
+   "y": 6656,
+   "w": 794,
+   "h": 1123,
+   "title": "PDF · Yearly report (A4)"
+  },
+  "OpSettings.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Settings (language, PIN, help, privacy)",
+   "expand": "fill"
+  },
+  "EngAdmin.dc.html": {
+   "x": 6440,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Admin tab",
+   "expand": "fill"
+  },
+  "EngSettings.dc.html": {
+   "x": 6910,
+   "y": 1264,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Settings tab",
+   "expand": "fill"
+  },
+  "OpHomeInSite.dc.html": {
+   "x": 5030,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Home, GPS on: In site",
+   "expand": "fill"
+  },
+  "OpHomeOffSite.dc.html": {
+   "x": 5500,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Home, GPS on: Off site",
+   "expand": "fill"
+  },
+  "OpPermCamera.dc.html": {
+   "x": 5970,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Camera pop-up",
+   "expand": "fill"
+  },
+  "OpPrivacy.dc.html": {
+   "x": 6440,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Operator · Privacy (short)",
+   "expand": "fill"
+  },
+  "EngFeatures.dc.html": {
+   "x": 800,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Feature lab (all off)",
+   "expand": "fill"
+  },
+  "EngMap.dc.html": {
+   "x": 1270,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Offline KPK site map (off)",
+   "expand": "fill"
+  },
+  "EngLoadCost.dc.html": {
+   "x": 1740,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Load and cost (off)",
+   "expand": "fill"
+  },
+  "EngInsights.dc.html": {
+   "x": 2210,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Record checks / falsehood analysis (off)",
+   "expand": "fill"
+  },
+  "EngSensors.dc.html": {
+   "x": 2680,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Sensors: ESP32 BLE or telemetry file (off)",
+   "expand": "fill"
+  },
+  "EngPermissions.dc.html": {
+   "x": 3150,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Permissions",
+   "expand": "fill"
+  },
+  "EngPermCamera.dc.html": {
+   "x": 3620,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Camera pop-up (app's own)",
+   "expand": "fill"
+  },
+  "EngPermBluetooth.dc.html": {
+   "x": 4090,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Nearby devices (Android dialog)",
+   "expand": "fill"
+  },
+  "LegalPrivacy.dc.html": {
+   "x": 4560,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Engineer · Privacy policy",
+   "expand": "fill"
+  },
+  "LegalLicenses.dc.html": {
+   "x": 5030,
+   "y": 2528,
+   "w": 390,
+   "h": 844,
+   "title": "Both apps · Licences",
+   "expand": "fill"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-02T07:43:47.322Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "notes": {
+  "op-title": {
+   "x": 800,
+   "y": -300,
+   "text": "Dumper Operator app",
+   "kind": "title1",
+   "maxW": 6030
+  },
+  "eng-title": {
+   "x": 800,
+   "y": 964,
+   "text": "Site Engineer app",
+   "kind": "title1",
+   "maxW": 6500
+  },
+  "sizes-title": {
+   "x": 800,
+   "y": 3492,
+   "text": "Same screens on other sizes",
+   "kind": "title1",
+   "maxW": 1700
+  },
+  "themes-title": {
+   "x": 800,
+   "y": 5092,
+   "text": "Colour themes",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "pdf-title": {
+   "x": 800,
+   "y": 6356,
+   "text": "PDF reports",
+   "kind": "title1",
+   "maxW": 2542
+  },
+  "eng2-title": {
+   "x": 800,
+   "y": 2228,
+   "text": "Site Engineer app · features off for now, permissions, privacy",
+   "kind": "title1",
+   "maxW": 4620
+  }
+ },
+ "order": [
+  "Artboard-0lgo.dc.html",
+  "Main.dc.html",
+  "OpRegister.dc.html",
+  "OpTripQR.dc.html",
+  "OpConfirmed.dc.html",
+  "OpRecords.dc.html",
+  "EngHome.dc.html",
+  "EngScan.dc.html",
+  "EngSaved.dc.html",
+  "EngRejected.dc.html",
+  "EngOperators.dc.html",
+  "EngReports.dc.html",
+  "SizePhone360Home.dc.html",
+  "SizePhone360TripQR.dc.html",
+  "SizeTablet820EngHome.dc.html",
+  "ThemePicker.dc.html",
+  "ThemeNightBlue.dc.html",
+  "ThemeDaylight.dc.html",
+  "ThemeMidnightPurple.dc.html",
+  "ThemeSafetyOrange.dc.html",
+  "OpSetup.dc.html",
+  "OpUnlock.dc.html",
+  "OpNoGps.dc.html",
+  "EngSiteSetup.dc.html",
+  "EngOperatorAdded.dc.html",
+  "EngOperatorDetail.dc.html",
+  "EngTickets.dc.html",
+  "EngRestore.dc.html",
+  "EngRejectedGps.dc.html",
+  "PdfDaily.dc.html",
+  "PdfMonthly.dc.html",
+  "PdfYearly.dc.html",
+  "OpSettings.dc.html",
+  "EngAdmin.dc.html",
+  "EngSettings.dc.html",
+  "OpHomeInSite.dc.html",
+  "OpHomeOffSite.dc.html",
+  "OpPermCamera.dc.html",
+  "OpPrivacy.dc.html",
+  "EngFeatures.dc.html",
+  "EngMap.dc.html",
+  "EngLoadCost.dc.html",
+  "EngInsights.dc.html",
+  "EngSensors.dc.html",
+  "EngPermissions.dc.html",
+  "EngPermCamera.dc.html",
+  "EngPermBluetooth.dc.html",
+  "LegalPrivacy.dc.html",
+  "LegalLicenses.dc.html"
+ ],
+ "pages": [],
+ "title": "Design"
+}
