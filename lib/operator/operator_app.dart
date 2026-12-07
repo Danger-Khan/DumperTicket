@@ -9,10 +9,12 @@ import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWid
 import 'package:material_ui/material_ui.dart';
 
 import '../core/crypto/key_store.dart';
+import '../core/geo/geo.dart';
 import '../core/crypto/pin.dart';
 import '../core/theme/app_theme.dart';
 import '../core/time/pk_time.dart';
 import '../l10n/app_localizations.dart';
+import '../shared/device.dart';
 import '../shared/reports.dart';
 import '../shared/tab_shell.dart';
 import '../shared/ui.dart';
@@ -49,6 +51,7 @@ class _OperatorAppState extends State<OperatorApp> {
     final lang = await (db.select(db.settings)..where((s) => s.key.equals('lang'))).getSingleOrNull();
     final p = await db.profile();
     final k = await keys.load();
+    fingerprintOn = await service.setting('fingerprint') == '1';
     if (!mounted) return;
     setState(() {
       if (lang != null) _locale = Locale(lang.value);
@@ -117,6 +120,18 @@ class _OperatorAppState extends State<OperatorApp> {
             Text('${p.name}\n${p.opId} · ${p.plate}\n${p.siteName}', style: Theme.of(context).textTheme.titleMedium),
             gap,
             _LanguagePicker(value: _locale.languageCode, onChanged: _setLanguage),
+            gap,
+            if (pin != null)
+              SecuritySettings(
+                stored: pin,
+                onNewPin: (v) async {
+                  await service.changePin(v);
+                  await _load();
+                },
+                onFingerprint: (on) => service.put('fingerprint', on ? '1' : '0'),
+              ),
+            gap,
+            const PrivacyButton.operator(),
             gap,
             OutlinedButton.icon(
               icon: const Icon(Icons.qr_code),
@@ -270,14 +285,28 @@ class _HomeTab extends StatelessWidget {
         return PageBody(children: [
           Text(profile.name, style: Theme.of(context).textTheme.titleLarge),
           Text(profile.plate, style: Theme.of(context).textTheme.bodySmall),
+          _SiteSign(key: ValueKey('${profile.siteLat}-${profile.siteLng}'), service: service),
           gap,
           SizedBox(
             height: 180,
             child: FilledButton(
               onPressed: () async {
-                final trip = await service.makeTrip((await db.profile())!, keyPair);
+                final mode = await service.gpsMode();
+                GeoFix? fix;
+                if (mode.isNotEmpty) {
+                  if (!context.mounted) return;
+                  fix = await readLocationShown(context);
+                  if (!context.mounted) return;
+                  // Enforce: no good position, no QR. Record only: carry on without it.
+                  if (mode == 'e' && (fix == null || fix.mocked)) {
+                    toast(context, fix == null ? l.openSky : l.fakeGps);
+                    return;
+                  }
+                }
+                final trip = await service.makeTrip((await db.profile())!, keyPair, gps: fix);
+                final minutes = await service.validMinutes();
                 if (!context.mounted) return;
-                await Navigator.push(context, MaterialPageRoute(builder: (_) => _TripPage(service: service, trip: trip)));
+                await Navigator.push(context, MaterialPageRoute(builder: (_) => _TripPage(service: service, trip: trip, minutes: minutes)));
                 await onChanged();
               },
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -312,9 +341,10 @@ class _HomeTab extends StatelessWidget {
 }
 
 class _TripPage extends StatefulWidget {
-  const _TripPage({required this.service, required this.trip});
+  const _TripPage({required this.service, required this.trip, required this.minutes});
   final OperatorService service;
   final TripMade trip;
+  final int minutes;
 
   @override
   State<_TripPage> createState() => _TripPageState();
@@ -338,7 +368,7 @@ class _TripPageState extends State<_TripPage> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final left = const Duration(minutes: 5) - DateTime.now().difference(widget.trip.madeAt);
+    final left = Duration(minutes: widget.minutes) - DateTime.now().difference(widget.trip.madeAt);
     final alive = left > Duration.zero;
     return Scaffold(
       appBar: AppBar(title: Text(l.tripQr)),
@@ -349,7 +379,7 @@ class _TripPageState extends State<_TripPage> {
           QrCard(widget.trip.qr),
           gap,
           Text('${l.validFor} ${left.inMinutes}:${(left.inSeconds % 60).toString().padLeft(2, '0')}', textAlign: TextAlign.center),
-          LinearProgressIndicator(value: left.inSeconds / 300),
+          LinearProgressIndicator(value: left.inSeconds / (widget.minutes * 60)),
           gap,
         ],
         OutlinedButton.icon(
@@ -418,6 +448,64 @@ class _TripsTab extends StatelessWidget {
             ),
         ]);
       },
+    );
+  }
+}
+
+Future<GeoFix?> readLocationShown(BuildContext context) =>
+    readLocation(context, spinner: AppLocalizations.of(context).gettingLocation);
+
+/// The only GPS figure the operator sees: In site or Off site, when GPS is on.
+class _SiteSign extends StatefulWidget {
+  const _SiteSign({super.key, required this.service});
+  final OperatorService service;
+
+  @override
+  State<_SiteSign> createState() => _SiteSignState();
+}
+
+class _SiteSignState extends State<_SiteSign> {
+  var _on = false;
+  var _busy = false;
+  bool? _inside;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.service.gpsMode().then((m) {
+      if (mounted) setState(() => _on = m.isNotEmpty);
+    });
+  }
+
+  Future<void> _check() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    final fix = await readLocation(context);
+    final inside = fix == null ? null : await widget.service.inSite(fix);
+    if (!mounted) return;
+    setState(() {
+      _busy = false;
+      _inside = inside;
+    });
+    if (fix == null) toast(context, AppLocalizations.of(context).openSky);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_on) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final inside = _inside;
+    final colour = inside == null ? null : (inside ? context.skin.success : context.skin.danger);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: OutlinedButton.icon(
+        onPressed: _check,
+        icon: _busy
+            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
+            : Icon(Icons.location_on, color: colour),
+        label: Text(_busy ? l.gettingLocation : inside == null ? l.checkSite : (inside ? l.inSite : l.offSite),
+            style: TextStyle(color: colour)),
+      ),
     );
   }
 }

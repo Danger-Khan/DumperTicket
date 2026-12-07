@@ -69,22 +69,14 @@ Both apps keep records on the phone (daily, with full history) and make daily, m
 ## Planned tech stack
 
 - **Flutter**, Android first. One project, **two flavours**: `engineer` and `operator`, with entry points `lib/main_engineer.dart` and `lib/main_operator.dart`.
-- **Package IDs:** `io.github.yameenimaad.dumperticket.engineer` / `.operator`. These are permanent after the first Play upload.
+- **Package IDs:** `com.yameen.dumper.engineer` / `.operator` (chosen 7 Dec 2026). These are permanent after the first Play upload.
 - **SDK levels:** targetSdk and compileSdk 36 (Android 16); minSdk 23.
 - **Packages:**
 
 | Need | Package |
 | --- | --- |
 | QR scanning | `mobile_scanner` (bundled ML Kit, offline) |
-| QR drawing | `qr_flutter` |
-| Signing | `cryptography` + `cryptography_flutter` |
-| Database | `drift` (SQLite) |
-| Keys | `flutter_secure_storage` |
-| PIN and fingerprint | `local_auth` |
 | PDFs | `pdf` + `printing`, with bundled fonts (no PdfGoogleFonts) and Noto Nastaliq Urdu for Urdu |
-| Files and sharing | `path_provider`, `share_plus` |
-| Location | `geolocator` (`isMocked`) |
-| Translations | `flutter_localizations`, `intl` |
 | Maps (dormant) | `flutter_map` + an MBTiles vector-tiles plugin (MIT); avoid GPL-3 tile caching |
 | Bluetooth (dormant) | `flutter_blue_plus` **1.x** (BSD-3) or another free option; **not 2.x**, which needs a paid licence for company use |
 
@@ -92,11 +84,6 @@ Both apps keep records on the phone (daily, with full history) and make daily, m
 - Check every package's latest version on pub.dev before adding it.
 
 ## Data tables (from the spec)
-
-| App | Tables |
-| --- | --- |
-| Engineer | `site`, `operators`, `tickets`, `failed_scans`, `settings`, `loads`, `sensor_devices`, `telemetry_rows`, `flags`, `feature_switches` |
-| Operator | `my_profile`, `my_trips`, `settings` |
 
 Exact columns are in `docs/01_spec.md` under "Data tables".
 

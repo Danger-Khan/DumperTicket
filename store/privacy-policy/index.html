@@ -37,7 +37,7 @@ a{color:var(--acc)}code{overflow-wrap:anywhere}html{scroll-padding-top:24px}
     <div>
       <h1>Your trip records stay on your phone</h1>
       <p>This policy covers the two Dumper Ticket apps: <b>Site Engineer</b> and <b>Operator</b>. They work with no internet, have no accounts, show no ads and send nothing to us.</p>
-      <div class="meta"><span>Version 1.0 · beta</span><span>Effective 3 December 2026</span><span>Contact: yameenimaad@gmail.com</span></div>
+      <div class="meta"><span>Version 1.1 · beta</span><span>Effective 7 December 2026</span><span>Contact: yameenimaad@gmail.com</span></div>
     </div>
     <div class="pic" role="img" aria-label="Two phones pass a QR code to each other. A cloud server is crossed out.">
       <svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg">
@@ -120,7 +120,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 
 <section id="data">
   <h2>1. What the apps keep, and where</h2>
-  <p>All of this is stored inside the app on the phone. Nothing is sent to the developer.</p>
+  <p>This applies to <code>com.yameen.dumper.operator</code> and <code>com.yameen.dumper.engineer</code>. All of this is stored inside the app on the phone. Nothing is sent to the developer.</p>
   <table class="stack"><thead><tr><th>Information</th><th>Operator app</th><th>Site Engineer app</th></tr></thead><tbody>
     <tr><td>Names and IDs</td><td>Your name, operator ID and dumper plate</td><td>Each registered operator's name, ID and plate</td></tr>
     <tr><td>Trip tickets</td><td>Your own trips: time each QR was made, ticket number and exit time</td><td>Every trip at the site: operator, plate, both times and ticket number</td></tr>
@@ -128,9 +128,9 @@ td:first-child{font-weight:600;white-space:nowrap}
     <tr><td>PIN</td><td>Stored as a one-way hash, never as the number</td><td>Same</td></tr>
     <tr><td>Location</td><td>Only when the GPS check is on: where each QR was made</td><td>Only when the GPS check is on: the site area and where each scan happened</td></tr>
     <tr><td>Logs</td><td>None</td><td>Failed scans and changes made in Admin</td></tr>
-    <tr><td>Optional site data</td><td>None</td><td>Only if turned on: load estimates, load-sensor readings and weighbridge files you import</td></tr>
+    <tr><td>Optional site data</td><td>None</td><td>Only if turned on: load estimates, costs, weighbridge files you import and record-check results</td></tr>
   </tbody></table>
-  <p>The Operator app is kept simple on purpose. It holds only your own trips and never uses Bluetooth, maps or load data.</p>
+  <p>The Operator app is kept simple on purpose. It holds only your own trips and never uses maps or load data. This version of the apps does not use Bluetooth.</p>
 </section>
 
 <section id="permissions">
@@ -139,10 +139,9 @@ td:first-child{font-weight:600;white-space:nowrap}
   <table class="stack"><thead><tr><th>Permission</th><th>Used for</th><th>App</th></tr></thead><tbody>
     <tr><td>Camera</td><td>Reading QR codes. Frames are read on the phone and thrown away; no photo or video is saved.</td><td>Both</td></tr>
     <tr><td>Location</td><td>The GPS same-site check, if your site turns it on. Only while the app is open, never in the background.</td><td>Both</td></tr>
-    <tr><td>Nearby devices</td><td>Connecting to a dumper's load sensor by Bluetooth, if Sensors are turned on. Not used to find your location.</td><td>Site Engineer</td></tr>
-    <tr><td>Notifications</td><td>A daily reminder to save a backup file.</td><td>Site Engineer</td></tr>
+    <tr><td>Fingerprint</td><td>Optional, to open the app instead of the PIN. Android checks the finger; the app only learns whether it matched.</td><td>Both</td></tr>
   </tbody></table>
-  <p>The apps ask for no storage, contacts, microphone or phone-call permission. PDFs are saved to Downloads, and backups are saved with Android's own file picker.</p>
+  <p>The apps ask for no contacts, microphone, phone-call or notification permission and no internet access. PDFs and backup files are saved or sent through Android's own share screen, and a file is read only when you choose it. On Android 9 and older, Android may list a storage permission for saving PDFs.</p>
 </section>
 
 <section id="sharing">
@@ -150,7 +149,7 @@ td:first-child{font-weight:600;white-space:nowrap}
   <ul>
     <li><b>Trip QR.</b> When you show your trip QR, the engineer's phone reads your name, operator ID, plate and the time it was made (and its location, if the GPS check is on).</li>
     <li><b>Receipt QR.</b> The engineer's phone shows a receipt with the ticket number and exit time, which your phone reads.</li>
-    <li><b>Files you choose to share.</b> PDF reports and backup files go only where you save or send them, such as WhatsApp, email, USB or Google Drive. That service's own privacy policy then applies.</li>
+    <li><b>Files you choose to share.</b> PDF reports and backup files go only where you save or send them, such as WhatsApp, email, USB or Google Drive. That service's own privacy policy then applies. A backup file holds names, plates and trips and is <b>not encrypted</b>; it never holds signing keys or your PIN.</li>
   </ul>
   <p>Your site's company or contractor may use the engineer's records to pay for trips and check work. We do not sell, rent or give data to anyone, and we never receive it.</p>
 </section>
@@ -170,7 +169,7 @@ td:first-child{font-weight:600;white-space:nowrap}
   <ul>
     <li>Every trip QR and receipt is digitally signed (Ed25519), so a copied, edited or fake code is refused.</li>
     <li>Signing keys are held in the phone's secure storage and are never put in backup files.</li>
-    <li>Each app opens with a PIN or fingerprint. Admin changes need the engineer's PIN and are logged.</li>
+    <li>The Operator app opens with a PIN or fingerprint. In the Site Engineer app, registering operators and Admin changes ask for them, and changes are logged.</li>
   </ul>
   <p>No system is perfect. Lock your phone and keep backup files somewhere safe.</p>
 </section>
@@ -196,9 +195,9 @@ td:first-child{font-weight:600;white-space:nowrap}
 
 <section id="changes">
   <h2>10. Changes and contact</h2>
-  <p>If this policy changes, the new version will be posted on this page with a new date. The apps link to this page from Settings.</p>
+  <p>If this policy changes, the new version will be posted on this page with a new date. The apps show a summary and this page's address under Settings.</p>
   <p>Developer: Engr. Imaad Ullah Khan Yameen, Peshawar, Khyber Pakhtunkhwa, Pakistan.<br>Questions or requests: <a href="mailto:yameenimaad@gmail.com">yameenimaad@gmail.com</a> (yameenimaad@gmail.com)</p>
-  <p>Open-source licences are listed in each app under Settings, Privacy and licences.</p>
+  <p>Open-source licences are listed in each app under Settings.</p>
 </section>
 
 </div>

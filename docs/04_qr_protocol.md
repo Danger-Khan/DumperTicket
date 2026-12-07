@@ -28,9 +28,11 @@
 | QR | Fields in order | Signed by |
 | --- | --- | --- |
 | Registration `reg` | `v`, `t`, `op`, `nm`, `pl`, `pk` | Operator (self-signed) |
-| Site `site` | `v`, `t`, `sc`, `nm`, [`lat`, `lng`, `r`], `pk` | Engineer |
+| Site `site` | `v`, `t`, `sc`, `nm`, [`lat`, `lng`, `r`], [`g`], [`qv`], `pk` | Engineer |
 | Trip `trip` | `v`, `t`, `sc`, `op`, `pl`, `ts`, [`lat`, `lng`, `acc`, `mock`], `n` | Operator |
 | Receipt `rcpt` | `v`, `t`, `sc`, `tk`, `op`, `pl`, `ex`, `n`, [`d`] | Engineer |
+
+`g` is `r` (record only) or `e` (enforce) when the GPS check is on; `qv` is the trip QR validity in minutes when the engineer changes it from 5. After changing either, each operator scans the site QR again.
 
 `[…]` = only when present (GPS on). Formats: `op` `[A-Z0-9-]{1,16}`, `pl` `[A-Z0-9-]{2,16}`, `sc` `[A-Z]{2,6}`, `n` 16 lowercase hex, `tk` like `STE-07`, `pk` base64 of the 32-byte Ed25519 public key.
 

@@ -23,8 +23,8 @@ These are two separate store listings built from one Flutter project. The packag
 
 | Field | Site Engineer app | Operator app |
 | --- | --- | --- |
-| App name (30 characters max) | Dumper Ticket: Site Engineer | Dumper Ticket: Operator |
-| Package ID (applicationId) | io.github.yameenimaad.dumperticket.engineer | io.github.yameenimaad.dumperticket.operator |
+| App name (30 characters max) | Dumper Site Engineer | Dumper Operator |
+| Package ID (applicationId) | com.yameen.dumper.engineer | com.yameen.dumper.operator |
 | Flutter flavour | engineer | operator |
 | Category | Business | Business |
 | Price | Free | Free |
@@ -51,9 +51,9 @@ Scan signed dumper trip QRs at the site exit. Tickets and PDF reports, offline.
 **Full description**
 
 ```text
-Dumper Ticket: Site Engineer records every dumper trip as it leaves your site, with no internet and no paper slips.
+Dumper Site Engineer records every dumper trip as it leaves your site, with no internet and no paper slips.
 
-Each operator shows a trip QR made by the Dumper Ticket: Operator app. You scan it at the exit, and the app saves a numbered ticket: STE-01, STE-02 and so on, fresh every day.
+Each operator shows a trip QR made by the Dumper Operator app. You scan it at the exit, and the app saves a numbered ticket: STE-01, STE-02 and so on, fresh every day.
 
 Every scan runs five checks on the phone:
 • The QR is signed by a registered operator's phone
@@ -89,7 +89,7 @@ Show one QR at the site exit. Every dumper trip is saved on your phone.
 **Full description**
 
 ```text
-Dumper Ticket: Operator is the driver's side of Dumper Ticket. It is built to be simple: big buttons and few words.
+Dumper Operator is the driver's side of Dumper Ticket. It is built to be simple: big buttons and few words.
 
 How it works:
 1. Register once with the site engineer.
@@ -106,7 +106,7 @@ Every trip QR is signed by your phone and works for 5 minutes, so it can't be co
 
 Private by design: no account, no ads, no internet needed. Your trips stay on your phone.
 
-You need a site engineer using Dumper Ticket: Site Engineer.
+You need a site engineer using Dumper Site Engineer.
 
 The app is in beta. Send questions to yameenimaad@gmail.com.
 ```

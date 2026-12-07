@@ -84,8 +84,12 @@ class SiteQr {
     this.lat,
     this.lng,
     this.radiusM,
+    this.gpsMode,
+    this.validMinutes,
   });
 
+  final String? gpsMode; // 'r' record only, 'e' enforce; absent when GPS is off
+  final int? validMinutes; // how long a trip QR stays valid, when not 5
   final String siteCode;
   final String siteName;
   final List<int> publicKey;
@@ -99,6 +103,8 @@ class SiteQr {
         'sc': siteCode,
         'nm': siteName,
         if (lat != null && lng != null) ...{'lat': round5(lat!), 'lng': round5(lng!), 'r': radiusM ?? 150},
+        'g': ?gpsMode,
+        'qv': ?validMinutes,
         'pk': base64Encode(publicKey),
       };
 
@@ -106,8 +112,10 @@ class SiteQr {
     if (!_header(f, 'site')) return null;
     final sc = _str(f, 'sc', _siteCode), nm = _name(f, 'nm'), pk = _key(f, 'pk');
     if (sc == null || nm == null || pk == null) return null;
-    final r = f['r'];
+    final r = f['r'], g = f['g'], qv = f['qv'];
     return SiteQr(
+      gpsMode: g == 'r' || g == 'e' ? g! as String : null,
+      validMinutes: qv is int && qv >= 1 && qv <= 60 ? qv : null,
       siteCode: sc,
       siteName: nm,
       publicKey: pk,

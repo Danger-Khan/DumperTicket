@@ -121,4 +121,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notNow => 'Not now';
+
+  @override
+  String get locationWhy =>
+      'Location checks that you are at the site. It stays on this phone.';
+
+  @override
+  String get gettingLocation => 'Finding your location…';
+
+  @override
+  String get openSky => 'No GPS. Move to open sky.';
+
+  @override
+  String get fakeGps => 'Turn off the fake location app.';
+
+  @override
+  String get checkSite => 'Check my place';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get newPin => 'New PIN (4 to 6 numbers)';
+
+  @override
+  String get pinChanged => 'PIN changed';
+
+  @override
+  String get fingerprint => 'Open with fingerprint';
+
+  @override
+  String get noFingerprint => 'Add a fingerprint in the phone settings first.';
+
+  @override
+  String get privacy => 'Privacy';
+
+  @override
+  String get licences => 'Licences';
+
+  @override
+  String get privacyText =>
+      'Everything stays on this phone. No internet, no ads, no tracking. The camera only reads QR codes. Location is used only if your site turns the GPS check on, and only while the app is open.';
 }

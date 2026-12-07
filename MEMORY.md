@@ -26,3 +26,10 @@ Rules are in `CLAUDE.md`. This file keeps decisions and state that aren't obviou
 
 - Core screens of both apps built (see `../tools/CHANGES.md` session 5). PDFs go through the Android share sheet, so no storage permission is used.
 - Release APKs are signed with the debug key (trial only). Not yet built: GPS, backup/restore, Feature lab, fingerprint.
+
+## 2026-12-07: version 0.2.0
+
+- Two separate Play apps: **Dumper Operator** (`com.yameen.dumper.operator`) and **Dumper Site Engineer** (`com.yameen.dumper.engineer`), each with its own privacy page on danger-khan.github.io/dumper-ticket/.
+- Built: GPS check (Off / Record / Enforce; operators rescan the site QR after a change), fingerprint, PIN change, backup/restore (unencrypted JSON, no keys or PIN), admin log, load and cost, record checks, weighbridge file import.
+- Not built: offline KPK map (needs map data), ESP32 Bluetooth (needs hardware and library choice), notification backup reminder (in-app card instead), saved/reviewed flags.
+- Urdu and Pashto strings are drafts. GPS, fingerprint, file picking and sharing are not yet tested on a real phone.

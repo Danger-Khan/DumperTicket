@@ -409,7 +409,7 @@ Everything Google Play asks for is written down in the [Dumper Ticket — Play S
 | Item | Site Engineer app | Operator app |
 | --- | --- | --- |
 | Store name | Dumper Ticket: Site Engineer | Dumper Ticket: Operator |
-| Package ID (permanent) | io.github.yameenimaad.dumperticket.engineer | io.github.yameenimaad.dumperticket.operator |
+| Package ID (permanent) | com.yameen.dumper.engineer | com.yameen.dumper.operator |
 | Data safety | No data collected or shared | Same |
 | Permissions | Camera, location, nearby devices, notifications | Camera, location |
 | Rating and audience | Everyone, "Shares location" note; adults only | Same |

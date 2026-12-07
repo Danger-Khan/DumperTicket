@@ -327,6 +327,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not now'**
   String get notNow;
+
+  /// No description provided for @locationWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Location checks that you are at the site. It stays on this phone.'**
+  String get locationWhy;
+
+  /// No description provided for @gettingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get gettingLocation;
+
+  /// No description provided for @openSky.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS. Move to open sky.'**
+  String get openSky;
+
+  /// No description provided for @fakeGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off the fake location app.'**
+  String get fakeGps;
+
+  /// No description provided for @checkSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my place'**
+  String get checkSite;
+
+  /// No description provided for @changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// No description provided for @newPin.
+  ///
+  /// In en, this message translates to:
+  /// **'New PIN (4 to 6 numbers)'**
+  String get newPin;
+
+  /// No description provided for @pinChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN changed'**
+  String get pinChanged;
+
+  /// No description provided for @fingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open with fingerprint'**
+  String get fingerprint;
+
+  /// No description provided for @noFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a fingerprint in the phone settings first.'**
+  String get noFingerprint;
+
+  /// No description provided for @privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacy;
+
+  /// No description provided for @licences.
+  ///
+  /// In en, this message translates to:
+  /// **'Licences'**
+  String get licences;
+
+  /// No description provided for @privacyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on this phone. No internet, no ads, no tracking. The camera only reads QR codes. Location is used only if your site turns the GPS check on, and only while the app is open.'**
+  String get privacyText;
 }
 
 class _AppLocalizationsDelegate

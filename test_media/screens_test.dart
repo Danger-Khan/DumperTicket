@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:drift/native.dart';
 import 'package:dumper_ticket/core/crypto/key_store.dart';
 import 'package:dumper_ticket/core/time/pk_time.dart';
+import 'package:dumper_ticket/engineer/admin_tab.dart';
 import 'package:dumper_ticket/engineer/data/engineer_db.dart';
 import 'package:dumper_ticket/engineer/engineer_app.dart';
 import 'package:dumper_ticket/engineer/ticket_service.dart';
@@ -189,6 +190,25 @@ void main() {
     await tap(find.byIcon(Icons.description_outlined));
     await shot('e_reports');
     await tap(find.byIcon(Icons.admin_panel_settings_outlined));
+    await settle(30);
+    await shot('e_admin_top');
+    final adminList = find.descendant(of: find.byType(AdminTab), matching: find.byType(Scrollable)).first;
+    Future<void> reveal(Finder f) async {
+      await tester.scrollUntilVisible(f, 250, scrollable: adminList);
+      await settle(10);
+    }
+
+    // Feature lab: switching one on asks for the PIN and shows its settings.
+    await reveal(find.text('Load and cost'));
+    await tap(find.text('Load and cost'));
+    await type(0, '1234');
+    await tap(find.byIcon(Icons.lock_open));
+    await settle(40);
+    await reveal(find.text('Dumper capacity (m³)'));
+    await shot('e_featurelab');
+    expect((await run(() => eng.db.select(eng.db.adminLog).get()))!.map((l) => l.setting), contains('load_cost'));
+    await tester.scrollUntilVisible(find.byIcon(Icons.verified_outlined), -250, scrollable: adminList);
+    await settle(10);
     await tap(find.byIcon(Icons.verified_outlined));
     await shot('e_admin');
     await tester.pump(const Duration(seconds: 6));

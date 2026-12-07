@@ -1,6 +1,7 @@
 // Author::ImaadUllahKhanYameen
 package io.github.yameenimaad.dumper_ticket
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// A fragment activity is needed by the fingerprint prompt.
+class MainActivity : FlutterFragmentActivity()

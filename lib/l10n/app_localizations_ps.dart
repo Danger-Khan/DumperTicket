@@ -121,4 +121,46 @@ class AppLocalizationsPs extends AppLocalizations {
 
   @override
   String get notNow => 'اوس نه';
+
+  @override
+  String get locationWhy =>
+      'لوکیشن ګوري چې تاسو په سایټ کې یاست. معلومات په همدې فون کې پاتې کیږي.';
+
+  @override
+  String get gettingLocation => 'ستاسو ځای لټول کیږي…';
+
+  @override
+  String get openSky => 'GPS نشته. خلاص آسمان لاندې ولاړ شئ.';
+
+  @override
+  String get fakeGps => 'د جعلي لوکیشن اپلیکیشن بند کړئ.';
+
+  @override
+  String get checkSite => 'زما ځای وګورئ';
+
+  @override
+  String get changePin => 'PIN بدل کړئ';
+
+  @override
+  String get newPin => 'نوی PIN (له ۴ تر ۶ شمېرې)';
+
+  @override
+  String get pinChanged => 'PIN بدل شو';
+
+  @override
+  String get fingerprint => 'په ګوتې نښه خلاص کړئ';
+
+  @override
+  String get noFingerprint =>
+      'لومړی د فون په تنظیماتو کې د ګوتې نښه اضافه کړئ.';
+
+  @override
+  String get privacy => 'محرمیت';
+
+  @override
+  String get licences => 'جوازونه';
+
+  @override
+  String get privacyText =>
+      'ستاسو ټول معلومات په همدې فون کې پاتې کیږي. نه انټرنیټ، نه اعلانونه، نه تعقیب. کیمره یوازې QR کوډ لولي. موقعیت یوازې هغه وخت کارول کیږي چې سایټ GPS چک چالان کړي او ایپ خلاص وي.';
 }

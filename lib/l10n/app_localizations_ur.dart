@@ -121,4 +121,45 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notNow => 'ابھی نہیں';
+
+  @override
+  String get locationWhy =>
+      'لوکیشن دیکھتا ہے کہ آپ سائٹ پر ہیں۔ معلومات اسی فون میں رہتی ہیں۔';
+
+  @override
+  String get gettingLocation => 'آپ کا مقام تلاش ہو رہا ہے…';
+
+  @override
+  String get openSky => 'GPS نہیں ہے۔ کھلے آسمان تلے جائیں۔';
+
+  @override
+  String get fakeGps => 'نقلی لوکیشن ایپ بند کریں۔';
+
+  @override
+  String get checkSite => 'میری جگہ چیک کریں';
+
+  @override
+  String get changePin => 'PIN تبدیل کریں';
+
+  @override
+  String get newPin => 'نیا PIN (۴ سے ۶ ہندسے)';
+
+  @override
+  String get pinChanged => 'PIN تبدیل ہو گیا';
+
+  @override
+  String get fingerprint => 'انگلی کے نشان سے کھولیں';
+
+  @override
+  String get noFingerprint => 'پہلے فون کی سیٹنگز میں فنگر پرنٹ شامل کریں۔';
+
+  @override
+  String get privacy => 'رازداری';
+
+  @override
+  String get licences => 'لائسنس';
+
+  @override
+  String get privacyText =>
+      'آپ کا تمام ڈیٹا اسی فون پر رہتا ہے۔ نہ انٹرنیٹ، نہ اشتہار، نہ ٹریکنگ۔ کیمرہ صرف QR کوڈ پڑھتا ہے۔ لوکیشن صرف تب استعمال ہوتی ہے جب سائٹ GPS چیک آن کرے اور ایپ کھلی ہو۔';
 }

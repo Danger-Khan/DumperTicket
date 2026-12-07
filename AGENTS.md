@@ -69,7 +69,7 @@ Both apps keep records on the phone (daily, with full history) and make daily, m
 ## Planned tech stack
 
 - **Flutter**, Android first. One project, **two flavours**: `engineer` and `operator`, with entry points `lib/main_engineer.dart` and `lib/main_operator.dart`.
-- **Package IDs:** `io.github.yameenimaad.dumperticket.engineer` / `.operator`. These are permanent after the first Play upload.
+- **Package IDs:** `com.yameen.dumper.engineer` / `.operator` (chosen 7 Dec 2026). These are permanent after the first Play upload.
 - **SDK levels:** targetSdk and compileSdk 36 (Android 16); minSdk 23.
 - **Packages:**
 

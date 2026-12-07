@@ -37,5 +37,18 @@
   "registerAgain": "Show my registration QR",
   "cameraWhy": "The camera scans QR codes. No photos are saved.",
   "go": "Continue",
-  "notNow": "Not now"
+  "notNow": "Not now",
+  "locationWhy": "Location checks that you are at the site. It stays on this phone.",
+  "gettingLocation": "Finding your location…",
+  "openSky": "No GPS. Move to open sky.",
+  "fakeGps": "Turn off the fake location app.",
+  "checkSite": "Check my place",
+  "changePin": "Change PIN",
+  "newPin": "New PIN (4 to 6 numbers)",
+  "pinChanged": "PIN changed",
+  "fingerprint": "Open with fingerprint",
+  "noFingerprint": "Add a fingerprint in the phone settings first.",
+  "privacy": "Privacy",
+  "licences": "Licences",
+  "privacyText": "Everything stays on this phone. No internet, no ads, no tracking. The camera only reads QR codes. Location is used only if your site turns the GPS check on, and only while the app is open."
 }

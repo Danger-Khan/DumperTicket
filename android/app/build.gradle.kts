@@ -31,7 +31,7 @@ android {
 
     defaultConfig {
         // Package IDs are permanent after the first Play upload (CLAUDE.md, "Open decisions").
-        applicationId = "io.github.yameenimaad.dumperticket"
+        applicationId = "com.yameen.dumper"
         minSdk = flutter.minSdkVersion // flutter_secure_storage needs 23+
         targetSdk = 36 // Google Play: required for new apps and updates from 31 Aug 2026
         versionCode = flutter.versionCode
@@ -85,4 +85,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.7.0") // theme for the fingerprint prompt
 }

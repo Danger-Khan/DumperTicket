@@ -5,14 +5,20 @@ import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalization
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
+import '../core/checks/trip_checks.dart';
 import '../core/crypto/key_store.dart';
 import '../core/crypto/pin.dart';
+import '../core/geo/geo.dart';
+import '../core/loads/loads.dart';
 import '../core/theme/app_theme.dart';
 import '../core/time/pk_time.dart';
 import '../l10n/app_localizations.dart';
+import '../shared/device.dart';
 import '../shared/reports.dart';
 import '../shared/tab_shell.dart';
 import '../shared/ui.dart';
+import 'admin_service.dart';
+import 'admin_tab.dart';
 import 'data/engineer_db.dart';
 import 'ticket_service.dart';
 
@@ -51,6 +57,7 @@ class _EngineerAppState extends State<EngineerApp> {
     final key = await keys.load();
     final pin = PinHash.decode(await service.setting('pin'));
     final skin = await service.setting('skin');
+    fingerprintOn = await service.setting('fingerprint') == '1';
     if (!mounted) return;
     setState(() {
       _site = site;
@@ -91,7 +98,7 @@ class _EngineerAppState extends State<EngineerApp> {
       TabSpec(icon: Icons.home_outlined, label: 'Home', page: _HomeTab(service: service, site: site, keyPair: key)),
       TabSpec(icon: Icons.people_outline, label: 'Operators', page: _OperatorsTab(service: service, site: site, keyPair: key, pin: pin)),
       TabSpec(icon: Icons.description_outlined, label: 'Reports', page: _ReportsTab(service: service, site: site)),
-      TabSpec(icon: Icons.admin_panel_settings_outlined, label: 'Admin', page: _AdminTab(service: service)),
+      TabSpec(icon: Icons.admin_panel_settings_outlined, label: 'Admin', page: AdminTab(service: service, pin: pin, onChanged: _load)),
       TabSpec(
         icon: Icons.settings_outlined,
         label: 'Settings',
@@ -111,6 +118,17 @@ class _EngineerAppState extends State<EngineerApp> {
                   },
                 ),
             ]),
+            gap,
+            SecuritySettings(
+              stored: pin,
+              onNewPin: (v) async {
+                await service.changePin(v);
+                await _load();
+              },
+              onFingerprint: (on) => service.put('fingerprint', on ? '1' : '0'),
+            ),
+            gap,
+            const PrivacyButton.engineer(),
           ]),
         ),
       ),
@@ -168,13 +186,27 @@ class _HomeTab extends StatelessWidget {
   Future<void> _scan(BuildContext context) async {
     final raw = await scanQr(context, 'Scan exit QR');
     if (raw == null || !context.mounted) return;
-    final out = await service.record(raw);
+    final scannedAt = DateTime.now();
+    GeoFix? fix;
+    if (await service.gpsMode() != GpsMode.off) {
+      if (!context.mounted) return;
+      fix = await readLocation(context, spinner: AppLocalizations.of(context).gettingLocation);
+    }
+    // The exit time is when the QR was scanned, not when GPS answered.
+    final out = await service.record(raw, now: scannedAt, engineerGps: fix);
     final ticket = out.ticket;
     final receipt = ticket == null ? null : await service.receiptQr(ticket, keyPair);
     final op = ticket == null ? null : await service.db.findOperator(ticket.opId);
+    final askFill = ticket != null && await service.featureOn('load_cost');
     if (!context.mounted) return;
     final again = await Navigator.push<bool>(
-        context, MaterialPageRoute(builder: (_) => _ResultPage(outcome: out, receipt: receipt, operatorName: op?.name)));
+        context,
+        MaterialPageRoute(
+            builder: (_) => _ResultPage(
+                outcome: out,
+                receipt: receipt,
+                operatorName: op?.name,
+                onFill: askFill ? (fill) => service.saveFill(ticket.id, fill) : null)));
     if (again == true && context.mounted) await _scan(context);
   }
 
@@ -194,6 +226,7 @@ class _HomeTab extends StatelessWidget {
                   onPressed: () => _scan(context), icon: const Icon(Icons.qr_code_scanner, size: 40), label: const Text('Scan exit QR')),
             ),
             gap,
+            _BackupReminder(service: service, trips: list.length),
             Card(
                 child: ListTile(
                     title: const Text('Trips today'),
@@ -210,7 +243,8 @@ class _HomeTab extends StatelessWidget {
 }
 
 class _ResultPage extends StatelessWidget {
-  const _ResultPage({required this.outcome, this.receipt, this.operatorName});
+  const _ResultPage({required this.outcome, this.receipt, this.operatorName, this.onFill});
+  final Future<void> Function(double fill)? onFill;
   final ScanOutcome outcome;
   final String? receipt;
   final String? operatorName;
@@ -234,6 +268,7 @@ class _ResultPage extends StatelessWidget {
           const Text('Receipt: the operator scans this', textAlign: TextAlign.center),
           gap,
           QrCard(receipt!),
+          if (onFill != null) ...[gap, _FillPicker(onPicked: onFill!)],
         ],
         gap,
         FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Scan next dumper')),
@@ -337,14 +372,39 @@ class _ReportsTab extends StatelessWidget {
     for (final t in list) {
       perPlate[t.plate] = (perPlate[t.plate] ?? 0) + 1;
     }
+    final withLoads = await service.featureOn('load_cost');
+    final loads = {if (withLoads) for (final l in await service.db.select(service.db.loads).get()) l.ticketId: l};
+    var tonnes = 0.0, cost = 0.0;
+    for (final t in list) {
+      tonnes += loads[t.id]?.tonnes ?? 0;
+      cost += loads[t.id]?.costPkr ?? 0;
+    }
+    final gpsUsed = list.any((t) => t.distanceM != null);
     await sharePdfReport(
       title: '${site.name}: $kind report',
       subtitle: period,
       fileName: '${site.code}_${kind}_$period.pdf',
-      summary: ['Total trips: ${list.length}', for (final e in perPlate.entries) '${e.key}: ${e.value}'],
-      headers: ['Date', 'Ticket', 'Operator', 'Plate', 'QR made', 'Exit'],
+      summary: [
+        'Total trips: ${list.length}',
+        if (withLoads) 'Load: ${tonnes.toStringAsFixed(1)} t · Cost: PKR ${cost.toStringAsFixed(0)} (estimates unless weighed)',
+        for (final e in perPlate.entries) '${e.key}: ${e.value}',
+      ],
+      headers: [
+        'Date', 'Ticket', 'Operator', 'Plate', 'QR made', 'Exit',
+        if (gpsUsed) 'Phones apart',
+        if (withLoads) ...['Tonnes', 'Source', 'PKR'],
+      ],
       rows: [
-        for (final t in list) [pkDateLabel(t.scanAt), t.ticketNo, t.opId, t.plate, pkTimeLabel(t.qrAt), pkTimeLabel(t.scanAt)]
+        for (final t in list)
+          [
+            pkDateLabel(t.scanAt), t.ticketNo, t.opId, t.plate, pkTimeLabel(t.qrAt), pkTimeLabel(t.scanAt),
+            if (gpsUsed) t.distanceM == null ? '-' : '${t.distanceM} m',
+            if (withLoads) ...[
+              loads[t.id]?.tonnes?.toStringAsFixed(1) ?? '-',
+              loads[t.id]?.source ?? '-',
+              loads[t.id]?.costPkr?.toStringAsFixed(0) ?? '-',
+            ],
+          ]
       ],
     );
   }
@@ -356,34 +416,90 @@ class _ReportsTab extends StatelessWidget {
               onPressed: () => _report(context, kind, length), icon: const Icon(Icons.picture_as_pdf_outlined), label: Text('$label PDF')),
           gap,
         ],
+        OutlinedButton.icon(
+            icon: const Icon(Icons.flag_outlined), label: const Text('Record checks'), onPressed: () => _checks(context)),
+      ]);
+
+  Future<void> _checks(BuildContext context) async {
+    if (!await service.featureOn('record_checks')) {
+      if (context.mounted) toast(context, 'Turn on Record checks in Admin → Feature lab');
+      return;
+    }
+    final report = await service.riskReport();
+    if (!context.mounted) return;
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => Scaffold(
+          appBar: AppBar(title: const Text('Record checks')),
+          body: PageBody(children: [
+            const Text('Flags are reasons to look, not proof of wrongdoing.'),
+            gap,
+            if (report.isEmpty) const Text('Nothing to look at.'),
+            for (final r in report)
+              Card(
+                child: ListTile(
+                  title: Text('${r.opId} · ${r.dayKey}'),
+                  subtitle: Text(r.flags.map((f) => f.reason).join('\n')),
+                  trailing: Text('${r.score}', style: const TextStyle(fontSize: 24)),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Load estimate: the engineer taps how full the dumper is.
+class _FillPicker extends StatefulWidget {
+  const _FillPicker({required this.onPicked});
+  final Future<void> Function(double fill) onPicked;
+
+  @override
+  State<_FillPicker> createState() => _FillPickerState();
+}
+
+class _FillPickerState extends State<_FillPicker> {
+  double? _fill;
+
+  @override
+  Widget build(BuildContext context) => Column(children: [
+        const Text('How full was the dumper?'),
+        Wrap(spacing: 8, alignment: WrapAlignment.center, children: [
+          for (final f in fillLevels)
+            ChoiceChip(
+              label: Text(f == 0 ? 'Empty' : f == 0.5 ? 'Half' : f == 1 ? 'Full' : 'Three-quarters'),
+              selected: _fill == f,
+              onSelected: (_) async {
+                await widget.onPicked(f);
+                if (mounted) setState(() => _fill = f);
+              },
+            ),
+        ]),
       ]);
 }
 
-class _AdminTab extends StatelessWidget {
-  const _AdminTab({required this.service});
+/// From 18:00, reminds the engineer when today's tickets have no backup yet.
+class _BackupReminder extends StatelessWidget {
+  const _BackupReminder({required this.service, required this.trips});
   final TicketService service;
+  final int trips;
 
   @override
   Widget build(BuildContext context) => StreamBuilder(
-        stream: service.db.select(service.db.failedScans).watch(),
-        builder: (context, snap) => PageBody(children: [
-          OutlinedButton.icon(
-            icon: const Icon(Icons.verified_outlined),
-            label: const Text('Check records for tampering'),
-            onPressed: () async {
-              final bad = await service.checkChain();
-              if (context.mounted) {
-                toast(context, bad < 0 ? 'All tickets are intact' : 'Records changed from saved ticket ${bad + 1}');
-              }
-            },
-          ),
-          gap,
-          Text('Failed scans', style: Theme.of(context).textTheme.titleMedium),
-          for (final f in (snap.data ?? <FailedScan>[]).reversed)
-            Card(
-                child: ListTile(
-                    title: Text(f.reason),
-                    subtitle: Text('${pkDateLabel(f.at)} ${pkTimeLabel(f.at)}  ${f.opId ?? ''} ${f.plate ?? ''}'))),
-        ]),
+        stream: (service.db.select(service.db.settings)..where((s) => s.key.equals('last_backup'))).watchSingleOrNull(),
+        builder: (context, snap) {
+          final now = DateTime.now();
+          final due = trips > 0 && now.toUtc().add(pkOffset).hour >= 18 && snap.data?.value != pkDayKey(now);
+          if (!due) return const SizedBox.shrink();
+          return Card(
+            child: ListTile(
+              leading: const Icon(Icons.save_alt),
+              title: const Text("Back up today's records"),
+              onTap: () => exportBackupFile(context, service),
+            ),
+          );
+        },
       );
 }
