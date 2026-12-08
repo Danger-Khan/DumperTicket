@@ -71,10 +71,14 @@ Drivers use Dumper Operator.
 | --- | --- |
 | App icon | `icons/engineer_icon_512.png` |
 | Feature graphic | `feature/engineer_feature_1024x500.png` |
-| Phone screenshots | all files in `screens/engineer/` |
+| Phone screenshots | all files in `screens/engineer_phone/` |
+| 7-inch tablet screenshots | `screens/engineer_tablet7/` |
+| 10-inch tablet screenshots | `screens/engineer_tablet10/` |
+| Chromebook screenshots | `screens/engineer_chromebook/` |
+| Foldable screenshots (if the slot is shown) | `screens/engineer_foldable/` |
 
-The screenshots were drawn from the design, not taken from the built app. Replace them
-with real ones before production.
+These are the real app screens, rendered on the computer with made-up sample data
+(`test_media/store_shots_test.dart`). `screens/engineer/` holds the older design drawings; do not upload those.
 
 ## App content
 
