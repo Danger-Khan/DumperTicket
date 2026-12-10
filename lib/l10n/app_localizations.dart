@@ -405,6 +405,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Everything stays on this phone. No internet, no ads, no tracking. The camera only reads QR codes. Location is used only if your site turns the GPS check on, and only while the app is open.'**
   String get privacyText;
+
+  /// No description provided for @addWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to home screen'**
+  String get addWidget;
+
+  /// No description provided for @widgetHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press the home screen, choose Widgets, then this app.'**
+  String get widgetHelp;
 }
 
 class _AppLocalizationsDelegate

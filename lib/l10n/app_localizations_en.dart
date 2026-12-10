@@ -162,4 +162,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyText =>
       'Everything stays on this phone. No internet, no ads, no tracking. The camera only reads QR codes. Location is used only if your site turns the GPS check on, and only while the app is open.';
+
+  @override
+  String get addWidget => 'Add to home screen';
+
+  @override
+  String get widgetHelp =>
+      'Long-press the home screen, choose Widgets, then this app.';
 }

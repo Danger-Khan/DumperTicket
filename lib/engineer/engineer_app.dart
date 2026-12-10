@@ -14,6 +14,7 @@ import '../core/theme/app_theme.dart';
 import '../core/time/pk_time.dart';
 import '../l10n/app_localizations.dart';
 import '../shared/device.dart';
+import '../shared/home_widget.dart';
 import '../shared/reports.dart';
 import '../shared/tab_shell.dart';
 import '../shared/ui.dart';
@@ -128,6 +129,11 @@ class _EngineerAppState extends State<EngineerApp> {
               onFingerprint: (on) => service.put('fingerprint', on ? '1' : '0'),
             ),
             gap,
+            Builder(builder: (c) {
+              final l = AppLocalizations.of(c);
+              return HomeWidgetButton(label: l.addWidget, help: l.widgetHelp);
+            }),
+            gap,
             const PrivacyButton.engineer(),
           ]),
         ),
@@ -216,6 +222,7 @@ class _HomeTab extends StatelessWidget {
         builder: (context, snap) {
           final today = pkDayKey(DateTime.now());
           final list = (snap.data ?? <Ticket>[]).where((t) => t.dayKey == today).toList().reversed.toList();
+          if (snap.hasData) updateHomeWidget(list.length, (n) => '$n ${n == 1 ? 'trip' : 'trips'} today', context.skin);
           return PageBody(children: [
             Text(site.name, style: Theme.of(context).textTheme.headlineMedium),
             Text(pkDateLabel(DateTime.now()), style: Theme.of(context).textTheme.bodySmall),

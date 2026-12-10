@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Author::ImaadUllahKhanYameen -->
+<resources>
+    <string name="widget_about">Trips today</string>
+    <string name="widget_empty">Open the app to fill this in.</string>
+</resources>

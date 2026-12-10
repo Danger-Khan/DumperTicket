@@ -163,4 +163,11 @@ class AppLocalizationsPs extends AppLocalizations {
   @override
   String get privacyText =>
       'ستاسو ټول معلومات په همدې فون کې پاتې کیږي. نه انټرنیټ، نه اعلانونه، نه تعقیب. کیمره یوازې QR کوډ لولي. موقعیت یوازې هغه وخت کارول کیږي چې سایټ GPS چک چالان کړي او ایپ خلاص وي.';
+
+  @override
+  String get addWidget => 'د موبایل په لومړي سکرین یې کېږدئ';
+
+  @override
+  String get widgetHelp =>
+      'لومړی سکرین کېکاږئ او ونیسئ، Widgets وټاکئ، بیا دا اپلیکیشن.';
 }

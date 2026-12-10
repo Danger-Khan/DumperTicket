@@ -15,6 +15,7 @@ import '../core/theme/app_theme.dart';
 import '../core/time/pk_time.dart';
 import '../l10n/app_localizations.dart';
 import '../shared/device.dart';
+import '../shared/home_widget.dart';
 import '../shared/reports.dart';
 import '../shared/tab_shell.dart';
 import '../shared/ui.dart';
@@ -130,6 +131,8 @@ class _OperatorAppState extends State<OperatorApp> {
                 },
                 onFingerprint: (on) => service.put('fingerprint', on ? '1' : '0'),
               ),
+            gap,
+            HomeWidgetButton(label: l.addWidget, help: l.widgetHelp),
             gap,
             const PrivacyButton.operator(),
             gap,
@@ -282,6 +285,7 @@ class _HomeTab extends StatelessWidget {
             .toList()
             .reversed
             .toList();
+        if (snap.hasData) updateHomeWidget(trips.length, (n) => '${l.today}: $n', context.skin);
         return PageBody(children: [
           Text(profile.name, style: Theme.of(context).textTheme.titleLarge),
           Text(profile.plate, style: Theme.of(context).textTheme.bodySmall),

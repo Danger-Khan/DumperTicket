@@ -50,5 +50,7 @@
   "noFingerprint": "Add a fingerprint in the phone settings first.",
   "privacy": "Privacy",
   "licences": "Licences",
-  "privacyText": "Everything stays on this phone. No internet, no ads, no tracking. The camera only reads QR codes. Location is used only if your site turns the GPS check on, and only while the app is open."
+  "privacyText": "Everything stays on this phone. No internet, no ads, no tracking. The camera only reads QR codes. Location is used only if your site turns the GPS check on, and only while the app is open.",
+  "addWidget": "Add to home screen",
+  "widgetHelp": "Long-press the home screen, choose Widgets, then this app."
 }

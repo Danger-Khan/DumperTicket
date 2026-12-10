@@ -1,7 +1,7 @@
 name: dumper_ticket
 description: "Dumper Ticket: offline signed-QR trip tickets. Two apps (flavours engineer and operator) from one project."
 publish_to: 'none'
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ^3.10.0

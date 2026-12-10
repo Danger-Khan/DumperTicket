@@ -162,4 +162,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get privacyText =>
       'آپ کا تمام ڈیٹا اسی فون پر رہتا ہے۔ نہ انٹرنیٹ، نہ اشتہار، نہ ٹریکنگ۔ کیمرہ صرف QR کوڈ پڑھتا ہے۔ لوکیشن صرف تب استعمال ہوتی ہے جب سائٹ GPS چیک آن کرے اور ایپ کھلی ہو۔';
+
+  @override
+  String get addWidget => 'ہوم اسکرین پر لگائیں';
+
+  @override
+  String get widgetHelp =>
+      'ہوم اسکرین کو دبا کر رکھیں، Widgets چنیں، پھر یہ ایپ۔';
 }

@@ -50,6 +50,14 @@ Both apps keep records on the phone (daily, with full history) and make daily, m
 6. **Each operator is fixed to one dumper plate**; only the engineer can change it.
 7. **Private keys** live in secure storage only, never in the database or backup files.
 
+## Home-screen widget (10 Dec 2026)
+
+`lib/shared/home_widget.dart` and `InfoWidget.java`: only the number of trips today, in the app's language. Never names, plates, ticket numbers or places. The Urdu and Pashto texts `addWidget` and `widgetHelp` need a native reader's check.
+
+## Store bundles
+
+`flutter build appbundle` needs Android SDK Command-line Tools (Android Studio > SDK Manager > SDK Tools). Without them it ends with "failed to strip debug symbols" even when the bundle is fine.
+
 ## QR protocol (summary; details in spec, "QR code and authentication" and "QR formats")
 
 - Signatures use **Ed25519**. QR payloads are short JSON with `v` (version) and `t` (type), signed over every field except `sig`. Times use the `+05:00` offset.
