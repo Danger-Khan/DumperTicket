@@ -16,7 +16,7 @@ Both apps keep records on the phone (daily, with full history) and make daily, m
 ## Current status
 
 - Design phase finished: spec, all screens, store kit, privacy policy and research pack.
-- **Build order steps 1–2 done (2026-12-04):** Flutter project with two flavours, manifest rules, shared core with 17 passing unit tests, drift tables, theme, translations. Screens are placeholders. Next: step 3–4 (databases wired in, Operator app screens). See `MEMORY.md`.
+- **Version 0.3.0 (Dec 2026):** both apps are built, with tests. See `MEMORY.md` for what is still missing or untested.
 - `docs/01_spec.md` has a "Decisions to confirm" list; unticked items are still open.
 
 ## Folder map
